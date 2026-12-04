@@ -36,7 +36,7 @@
 | Поиск компаний | `/poisk-po-kompaniyam` (JS; API ниже) |
 | Поиск по сообщениям | `/poisk-po-soobshheniyam` (POST `/search/newsfeed`, поля `query`, `branches`, `eventGroups`) — навыком не покрыт |
 | Карточка эмитента | `/portal/company.aspx?id={id}` |
-| Сообщение | `/portal/event.aspx?EventId={pseudoGUID}` (не `view/event.xhtml?rid=` — 404) |
+| Сообщение | `/portal/event.aspx?EventId={pseudoGUID}` (не `view/event.xhtml?rid=` — 404). **Суффикс `-B-B` — часть id**: API и events.php отдают полный `pseudoGUID`; обрезанный id (без хвоста) → 404 «Запрошенная страница не существует», проверено живьём 04.12.2026 на ПАО «Интер РАО» (id 12213). Копировать id целиком. |
 | Раздел документов | `/portal/files.aspx?id={id}&type={N}` |
 | Файл | `/portal/FileLoad.ashx?Fileid={N}` |
 | Версия для печати | `/Event/Print?guid={guid}&source=Newsfeed` |
