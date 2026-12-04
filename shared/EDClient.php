@@ -178,7 +178,8 @@ final class EDClient
         }
         $b = (string)($r['body'] ?? '');
         if ($b === '') {
-            return 'empty';
+            // браузерный режим уже классифицировал ответ (captcha/challenge/short), тела нет
+            return isset($r['state']) && is_string($r['state']) && $r['state'] !== '' ? $r['state'] : 'empty';
         }
         if (str_contains($b, 'id_spinner') || str_contains($b, '/exhkqyad')) {
             return 'challenge';
@@ -337,9 +338,19 @@ final class EDClient
             $cmd[] = '--form';
             $cmd[] = escapeshellarg($k . '=' . $v);
         }
+        $wid = self::config()['worker_target_id'] ?? null;
+        if (is_string($wid) && $wid !== '') {
+            $cmd[] = '--worker';
+            $cmd[] = escapeshellarg($wid);
+        }
         $out = [];
         exec(implode(' ', $cmd) . ' 2>/dev/null', $out, $rc);
         $j = json_decode((string)(end($out) ?: ''), true);
+        if (is_array($j) && !empty($j['worker_target_id']) && $j['worker_target_id'] !== $wid) {
+            $cfg = self::config();
+            $cfg['worker_target_id'] = (string)$j['worker_target_id'];
+            self::saveConfig($cfg);
+        }
         if ($mode === 'download') {
             $body = is_file($tmp) ? $tmp : ''; // путь к скачанному файлу; rename() делает download()
             $r0 = ['status' => (int)($j['status'] ?? 0), 'body' => $body, 'url' => $url, 'content_type' => (string)($j['content_type'] ?? ''), 'state' => (string)($j['state'] ?? 'empty'), 'elapsed_ms' => $j['elapsed_ms'] ?? null];
@@ -411,6 +422,27 @@ final class EDClient
         }
         rename($tmp, $target);
         return ['bytes' => filesize($target), 'content_type' => (string)($r['content_type'] ?? '')];
+    }
+
+    /** Служебная команда browser.cjs: minimize | window-state. */
+    public static function windowCommand(string $command): array
+    {
+        $port = self::debugPort();
+        $node = self::nodeBin();
+        $modules = self::playwrightModules(null, dirname(__DIR__));
+        if ($port === null || $node === null || $modules === null || !self::browserAlive($port)) {
+            return ['ok' => false, 'state' => 'no-browser'];
+        }
+        $cmd = ['NODE_PATH=' . escapeshellarg($modules), escapeshellarg($node), escapeshellarg(dirname(__DIR__) . '/scripts/browser.cjs'), '--port', (string)$port, '--' . $command];
+        $wid = self::config()['worker_target_id'] ?? null;
+        if (is_string($wid) && $wid !== '') {
+            $cmd[] = '--worker';
+            $cmd[] = escapeshellarg($wid);
+        }
+        $out = [];
+        exec(implode(' ', $cmd) . ' 2>/dev/null', $out, $rc);
+        $j = json_decode((string)(end($out) ?: ''), true);
+        return is_array($j) ? $j : ['ok' => false, 'state' => 'no-browser', 'rc' => $rc];
     }
 
     /** Состояние чтения без ожидания проверки: state ∈ content|challenge|captcha|forbidden|no-browser. */

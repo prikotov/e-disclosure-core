@@ -3,5 +3,6 @@
   "browser_pid": 12345,
   "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
   "session_profile": "/home/user/.cache/e-disclosure-core/chrome-profile",
+  "worker_target_id": "54FAF51164F2262C7D8AA8000E8C4269",
   "saved_at": "2026-12-04 02:38:17 UTC"
 }

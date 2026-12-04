@@ -4,8 +4,8 @@
  *
  * Антибот сайта требует прохождения проверки («разверните картинку») при каждом запуске
  * браузера и не принимает cookies вне браузера. Поэтому браузер запускается один раз,
- * человек проходит проверку один раз, окно остаётся открытым (можно свернуть), и все
- * запросы навык делает через него (scripts/browser.cjs по CDP).
+ * человек проходит проверку один раз, окно остаётся открытым (уменьшенным, не свёрнутым), и все
+ * запросы навык делает из его вкладки (scripts/browser.cjs по CDP) без открытия новых вкладок.
  *
  *   php session.php --login [--timeout 300]   открыть окно Chrome, дождаться прохождения проверки, запомнить порт
  *   php session.php --check                   жив ли браузер и проходит ли чтение (stdout: {ok, state, …})
@@ -66,7 +66,7 @@ $cmd = implode(' ', [
     escapeshellarg(EDClient::BASE . '/'),
     '> /dev/null 2>&1 & echo $!',
 ]);
-fwrite(STDERR, "Открываю Chrome (порт {$port}, профиль {$profile}). Если появится проверка — пройди её в окне; жду до {$timeout} с.\n");
+fwrite(STDERR, "Открываю Chrome (порт {$port}, профиль {$profile}). Если появится проверка — пройди её в окне; жду до {$timeout} с, затем окно свернётся само.\n");
 $pid = (int)trim((string)shell_exec($cmd));
 $tmp = sys_get_temp_dir() . '/ed-state-' . getmypid() . '.json';
 $deadline = microtime(true) + $timeout;
@@ -95,6 +95,9 @@ if (is_string($ua) && $ua !== '') {
     $cfg['user_agent'] = $ua;
 }
 $path = EDClient::saveConfig($cfg);
+// рабочая вкладка — сама вкладка входа (видимая): всё читается из неё, окно уменьшаем, не сворачиваем
+$probe = EDClient::browserFetch(EDClient::BASE . '/poisk-po-kompaniyam', null, 30, 5, 'page');
+$min = EDClient::windowCommand('shrink');
 EDClient::out([
     'mode' => 'login',
     'state' => 'content',
@@ -102,6 +105,8 @@ EDClient::out([
     'pid' => $pid,
     'title' => $j['title'] ?? null,
     'user_agent' => $cfg['user_agent'] ?? null,
+    'worker_target_id' => EDClient::config()['worker_target_id'] ?? null,
+    'window' => ['state' => $min['windowState'] ?? null, 'width' => $min['width'] ?? null, 'height' => $min['height'] ?? null],
     'config' => $path,
-    'note' => 'окно Chrome оставлено открытым: не закрывай его, можно свернуть. Каждый запрос навыка идёт через это окно; при новой проверке навык попросит её пройти.',
+    'note' => 'окно Chrome оставлено открытым и уменьшено: не закрывай и не сворачивай его (можно убрать за другие окна или на другой рабочий стол). Навык читает из этой вкладки и фокус не забирает; при новой проверке выведет окно вперёд и попросит её пройти.',
 ]);
