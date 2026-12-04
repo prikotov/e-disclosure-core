@@ -265,6 +265,99 @@ final class EDClient
         return is_numeric($p) && (int)$p > 0 ? (int)$p : null;
     }
 
+    // ------------------------------------------------------------------
+    // Демон (настоящий Chrome пользователя): одно CDP-соединение на сессию
+    // ------------------------------------------------------------------
+
+    /**
+     * Unix-сокет демона. Chrome с chrome://inspect/#remote-debugging спрашивает подтверждение
+     * на КАЖДОЕ новое CDP-соединение, поэтому scripts/daemon.cjs держит одно соединение и
+     * обслуживает вызовы через сокет; PHP-скрипты новых соединений не открывают.
+     */
+    public static function daemonSock(): string
+    {
+        $env = getenv('E_DISCLOSURE_CORE_SOCK');
+        if (is_string($env) && $env !== '') {
+            return $env;
+        }
+        return (getenv('HOME') ?: sys_get_temp_dir()) . '/.cache/e-disclosure-core/daemon.sock';
+    }
+
+    /** Запрос демону (NDJSON через unix-сокет). Null — демон не отвечает. */
+    public static function daemonRequest(array $req, float $timeout = 30): ?array
+    {
+        $fp = @stream_socket_client('unix://' . self::daemonSock(), $errno, $errstr, 2);
+        if ($fp === false) {
+            return null;
+        }
+        stream_set_timeout($fp, (int)ceil($timeout));
+        $req['id'] = uniqid('ed', true);
+        fwrite($fp, json_encode($req, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n");
+        $line = fgets($fp);
+        fclose($fp);
+        $j = is_string($line) ? json_decode(trim($line), true) : null;
+        return is_array($j) ? $j : null;
+    }
+
+    /** Демон жив и отвечает на ping? */
+    public static function daemonAlive(): bool
+    {
+        $r = self::daemonRequest(['op' => 'ping'], 3);
+        return $r !== null && ($r['ok'] ?? false) === true;
+    }
+
+    /**
+     * Поднять демон, если не запущен: одно подключение к Chrome (одно подтверждение доступа).
+     * Живой демон не трогается. Мёртвый сокет демон убирает сам при старте.
+     */
+    public static function ensureDaemon(int $waitSec = 130): array
+    {
+        if (self::daemonAlive()) {
+            return ['ok' => true, 'fresh' => false];
+        }
+        $ws = self::cdpWs();
+        if ($ws === null) {
+            return ['ok' => false, 'error' => 'no-browser'];
+        }
+        $node = self::nodeBin();
+        $modules = self::playwrightModules(null, dirname(__DIR__));
+        if ($node === null || $modules === null) {
+            return ['ok' => false, 'error' => 'node/playwright не найдены'];
+        }
+        $sock = self::daemonSock();
+        $dir = dirname($sock);
+        if (!is_dir($dir)) {
+            mkdir($dir, 0700, true);
+        }
+        $log = $dir . '/daemon.log';
+        $idle = (int)(getenv('E_DISCLOSURE_CORE_DAEMON_IDLE') ?: 1800);
+        $wid = self::config()['worker_target_id'] ?? null;
+        $cmd = 'NODE_PATH=' . escapeshellarg($modules) . ' ' . escapeshellarg($node) . ' ' . escapeshellarg(dirname(__DIR__) . '/scripts/daemon.cjs')
+            . ' --ws ' . escapeshellarg($ws) . ' --sock ' . escapeshellarg($sock) . ' --idle ' . $idle . ' --timeout ' . ($waitSec * 1000)
+            . (is_string($wid) && $wid !== '' ? ' --worker ' . escapeshellarg($wid) : '')
+            . ' >> ' . escapeshellarg($log) . ' 2>&1 & echo $!';
+        $pid = (int)trim((string)shell_exec($cmd));
+        $deadline = microtime(true) + $waitSec;
+        while (microtime(true) < $deadline) {
+            usleep(300000);
+            if (self::daemonAlive()) {
+                return ['ok' => true, 'fresh' => true, 'pid' => $pid];
+            }
+            if ($pid > 0 && !posix_kill($pid, 0)) {
+                break; // демон умер (отказ подключения) — дальше не ждём
+            }
+        }
+        $tail = is_file($log) ? trim(implode("\n", array_slice(file($log) ?: [], -3))) : '';
+        return ['ok' => false, 'error' => 'демон не поднялся: ' . ($tail !== '' ? $tail : 'таймаут'), 'pid' => $pid];
+    }
+
+    /** Остановить демон (session.php --stop). Соединение с Chrome закрывается. */
+    public static function stopDaemon(): array
+    {
+        $r = self::daemonRequest(['op' => 'shutdown'], 5);
+        return ['ok' => $r !== null && ($r['ok'] ?? false) === true, 'running' => $r !== null, 'response' => $r];
+    }
+
     /** Chrome отвечает на порту? (CDP /json/version). */
     public static function browserAlive(?int $port = null): bool
     {
@@ -358,27 +451,42 @@ final class EDClient
         // тело страницы — через файл: exec() обрезает строку stdout ~73 КБ, HTML больше
         $tmp = sys_get_temp_dir() . '/ed-page-' . getmypid() . '-' . substr(md5($url), 0, 8) . '.html';
         @unlink($tmp);
-        $cmd = [
-            'NODE_PATH=' . escapeshellarg($modules),
-            escapeshellarg($node), escapeshellarg(dirname(__DIR__) . '/scripts/browser.cjs'),
-            $ws !== null ? '--ws' : '--port', escapeshellarg($ws ?? (string)$port), '--url', escapeshellarg($url), '--out', escapeshellarg($tmp),
-            '--wait', (string)($captchaWait ?? 180),
-        ];
-        if ($mode !== 'page') {
-            $cmd[] = '--' . $mode;
-        }
-        foreach ($form ?? [] as $k => $v) {
-            $cmd[] = '--form';
-            $cmd[] = escapeshellarg($k . '=' . $v);
-        }
+        $wait = $captchaWait ?? 180;
         $wid = self::config()['worker_target_id'] ?? null;
-        if (is_string($wid) && $wid !== '') {
-            $cmd[] = '--worker';
-            $cmd[] = escapeshellarg($wid);
+        if ($ws !== null) {
+            // настоящий Chrome: только через демон — одно CDP-соединение, без повторных подтверждений;
+            // разовый browser.cjs здесь не используем: каждое его подключение = новый диалог доступа
+            $d = self::ensureDaemon(130);
+            if (!$d['ok']) {
+                return ['status' => 0, 'body' => '', 'url' => $url, 'content_type' => '', 'state' => 'no-browser', 'hint' => 'демон не подключился к Chrome: ' . ($d['error'] ?? '?') . '; php <skill-dir>/scripts/session.php --attach'];
+            }
+            $j = self::daemonRequest(['op' => 'fetch', 'url' => $url, 'form' => $form, 'mode' => $mode, 'wait' => $wait, 'out' => $tmp, 'worker' => $wid], $wait + 90);
+            if (!is_array($j)) {
+                return ['status' => 0, 'body' => '', 'url' => $url, 'content_type' => '', 'state' => 'no-browser', 'hint' => 'демон не ответил; php <skill-dir>/scripts/session.php --check'];
+            }
+        } else {
+            // запасное окно: своё, подтверждений доступа нет — разовый вызов допустим
+            $cmd = [
+                'NODE_PATH=' . escapeshellarg($modules),
+                escapeshellarg($node), escapeshellarg(dirname(__DIR__) . '/scripts/browser.cjs'),
+                '--port', escapeshellarg((string)$port), '--url', escapeshellarg($url), '--out', escapeshellarg($tmp),
+                '--wait', (string)$wait,
+            ];
+            if ($mode !== 'page') {
+                $cmd[] = '--' . $mode;
+            }
+            foreach ($form ?? [] as $k => $v) {
+                $cmd[] = '--form';
+                $cmd[] = escapeshellarg($k . '=' . $v);
+            }
+            if (is_string($wid) && $wid !== '') {
+                $cmd[] = '--worker';
+                $cmd[] = escapeshellarg($wid);
+            }
+            $out = [];
+            exec(implode(' ', $cmd) . ' 2>/dev/null', $out, $rc);
+            $j = json_decode((string)(end($out) ?: ''), true);
         }
-        $out = [];
-        exec(implode(' ', $cmd) . ' 2>/dev/null', $out, $rc);
-        $j = json_decode((string)(end($out) ?: ''), true);
         if (is_array($j) && !empty($j['worker_target_id']) && $j['worker_target_id'] !== $wid) {
             $cfg = self::config();
             $cfg['worker_target_id'] = (string)$j['worker_target_id'];
@@ -457,7 +565,7 @@ final class EDClient
         return ['bytes' => filesize($target), 'content_type' => (string)($r['content_type'] ?? '')];
     }
 
-    /** Служебная команда browser.cjs: minimize | window-state. */
+    /** Служебная команда browser.cjs: minimize | window-state. Настоящий Chrome — через демон, без нового соединения. */
     public static function windowCommand(string $command): array
     {
         $ws = self::cdpWs();
@@ -467,8 +575,15 @@ final class EDClient
         if (($ws === null && $port === null) || $node === null || $modules === null || ($ws === null && !self::browserAlive($port))) {
             return ['ok' => false, 'state' => 'no-browser'];
         }
-        $cmd = ['NODE_PATH=' . escapeshellarg($modules), escapeshellarg($node), escapeshellarg(dirname(__DIR__) . '/scripts/browser.cjs'), $ws !== null ? '--ws' : '--port', escapeshellarg($ws ?? (string)$port), '--' . $command];
         $wid = self::config()['worker_target_id'] ?? null;
+        if ($ws !== null) {
+            if (!self::daemonAlive()) {
+                return ['ok' => false, 'state' => 'no-browser', 'hint' => 'демон не запущен: session.php --attach'];
+            }
+            $j = self::daemonRequest(['op' => $command === 'minimize' ? 'shrink' : $command, 'worker' => $wid], 30);
+            return is_array($j) ? $j : ['ok' => false, 'state' => 'no-browser'];
+        }
+        $cmd = ['NODE_PATH=' . escapeshellarg($modules), escapeshellarg($node), escapeshellarg(dirname(__DIR__) . '/scripts/browser.cjs'), '--port', escapeshellarg((string)$port), '--' . $command];
         if (is_string($wid) && $wid !== '') {
             $cmd[] = '--worker';
             $cmd[] = escapeshellarg($wid);
@@ -487,39 +602,42 @@ final class EDClient
         return $r;
     }
 
-    /** Подключиться к настоящему Chrome: проверить отладку, создать рабочую вкладку, запомнить targetId. */
+    /** Подключиться к настоящему Chrome: поднять демон (одно соединение = одно подтверждение), создать рабочую вкладку, запомнить targetId. */
     public static function attach(): array
     {
         $ws = self::cdpWs();
         if ($ws === null) {
             return ['ok' => false, 'state' => 'no-browser', 'hint' => 'включи в Chrome chrome://inspect/#remote-debugging (галочка «Allow remote debugging») и разреши подключение в диалоге; если Chrome запущен с другим профилем — задай E_DISCLOSURE_DEVTOOLS_ACTIVE_PORT=<путь к DevToolsActivePort>'];
         }
+        $d = self::ensureDaemon(130);
+        if (!$d['ok']) {
+            return ['ok' => false, 'state' => 'no-browser', 'hint' => 'демон не подключился: ' . ($d['error'] ?? '?') . '; разреши подключение в диалоге Chrome и повтори --attach'];
+        }
         $r = self::browserFetch(self::BASE . '/poisk-po-kompaniyam', null, 60, 10, 'page');
         $st = self::state($r);
-        return ['ok' => $st === 'content', 'state' => $st, 'ws' => preg_replace('~/devtools/browser/.*~', '/devtools/browser/…', $ws), 'worker_target_id' => self::config()['worker_target_id'] ?? null, 'bytes' => strlen((string)($r['body'] ?? ''))]
+        return ['ok' => $st === 'content', 'state' => $st, 'ws' => preg_replace('~/devtools/browser/.*~', '/devtools/browser/…', $ws), 'worker_target_id' => self::config()['worker_target_id'] ?? null, 'bytes' => strlen((string)($r['body'] ?? '')), 'daemon' => true, 'daemon_pid' => $d['pid'] ?? null]
             + ($st === 'content' ? [] : ['hint' => 'рабочая вкладка создана, но сайт ответил ' . $st . ': посмотри вкладку «Интерфакс» в Chrome, при проверке пройди её']);
     }
 
-    /** Закрыть рабочую вкладку в настоящем Chrome (конфиг очищается от worker_target_id). */
+    /** Закрыть рабочую вкладку в настоящем Chrome (конфиг очищается от worker_target_id). Через демон — без нового соединения и диалога. */
     public static function detach(): array
     {
         $ws = self::cdpWs();
         $wid = self::config()['worker_target_id'] ?? null;
         $closed = false;
-        if ($ws !== null && is_string($wid) && $wid !== '') {
-            $node = self::nodeBin();
-            $modules = self::playwrightModules(null, dirname(__DIR__));
-            if ($node !== null && $modules !== null) {
-                $js = "const { chromium } = require('playwright'); (async () => { const b = await chromium.connectOverCDP(" . json_encode($ws) . ", { timeout: 45000 }); const cdp = await b.newBrowserCDPSession(); const t = (await cdp.send('Target.getTargets')).targetInfos.find(x => x.targetId === " . json_encode($wid) . "); if (t) { await cdp.send('Target.closeTarget', { targetId: t.targetId }); console.log('closed'); } else { console.log('absent'); } await b.close(); })().catch(e => { console.error(String(e).split('\n')[0]); process.exit(1); });";
-                $out = [];
-                exec('NODE_PATH=' . escapeshellarg($modules) . ' ' . escapeshellarg($node) . ' -e ' . escapeshellarg($js) . ' 2>/dev/null', $out, $rc);
-                $closed = ($out[0] ?? '') === 'closed';
+        $note = null;
+        if ($ws !== null) {
+            if (self::daemonAlive()) {
+                $r = self::daemonRequest(['op' => 'detach', 'worker' => $wid], 30);
+                $closed = ($r['closed'] ?? false) === true;
+            } else {
+                $note = 'демон не запущен: вкладка оставлена в Chrome (закрой вручную), новое соединение не открываем';
             }
         }
         $cfg = self::config();
         unset($cfg['worker_target_id']);
         $path = self::saveConfig($cfg);
-        return ['closed' => $closed, 'worker_target_id' => $wid, 'config' => $path];
+        return ['closed' => $closed, 'worker_target_id' => $wid, 'config' => $path] + ($note !== null ? ['note' => $note] : []);
     }
 
     /** Закрыть окно Chrome навыка (запасной режим). */

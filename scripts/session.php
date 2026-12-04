@@ -6,9 +6,10 @@
  * (chrome://inspect/#remote-debugging): антибот сайта доверяет обычному профилю, проверка
  * не появляется, рабочая вкладка фоновая, фокус не забирается.
  *
- *   php session.php --attach    подключиться к Chrome пользователя, создать рабочую вкладку
+ *   php session.php --attach    подключиться к Chrome пользователя (демон, одно соединение), создать рабочую вкладку
  *   php session.php --check     жив ли доступ (stdout: {ok, state, mode})
  *   php session.php --detach    закрыть рабочую вкладку
+ *   php session.php --stop      остановить демон (закрыть CDP-соединение с Chrome)
  *
  * Запасной режим — отдельное окно Chrome с remote-debugging-port (машина без переключателя
  * отладки): антибот требует прохождения проверки при каждом запуске окна, её проходит человек.
@@ -22,7 +23,7 @@ require_once __DIR__ . '/../shared/EDClient.php';
 
 $args = EDClient::args($argv);
 $mode = $args['_'][0] ?? null;
-foreach (['attach', 'detach', 'check', 'login', 'close'] as $m) {
+foreach (['attach', 'detach', 'check', 'login', 'close', 'stop'] as $m) {
     if (($args[$m] ?? false) === true) {
         $mode = $m;
     }
@@ -31,6 +32,9 @@ $mode ??= 'check';
 
 if ($mode === 'detach') {
     EDClient::out(['mode' => 'detach'] + EDClient::detach());
+}
+if ($mode === 'stop') {
+    EDClient::out(['mode' => 'stop'] + EDClient::stopDaemon());
 }
 if ($mode === 'close') {
     EDClient::out(['mode' => 'close'] + EDClient::closeBrowser());
@@ -41,7 +45,7 @@ if ($mode === 'attach') {
     if (!$r['ok']) {
         EDClient::fail('Chrome пользователя не доступен: ' . ($r['state'] ?? '?'), ['mode' => 'attach'] + $r);
     }
-    EDClient::out(['mode' => 'attach'] + $r + ['note' => 'навык читает сайт из фоновой вкладки твоего Chrome; окно и фокус не трогает. Выключить отладку или закрыть вкладку можно в любой момент — --check покажет.']);
+    EDClient::out(['mode' => 'attach'] + $r + ['note' => 'навык читает сайт из фоновой вкладки твоего Chrome; окно и фокус не трогает. Демон держит ОДНО соединение с Chrome: подтверждение доступа спрашивается один раз, повторных диалогов на каждый запрос нет. Выключить отладку или закрыть вкладку можно в любой момент — --check покажет; --stop останавливает демон.']);
 }
 
 if ($mode === 'check') {

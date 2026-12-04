@@ -11,14 +11,16 @@
 - `AGENTS.md` — агенту-разработчику: архитектура, контракты вывода, правила разработки.
 - `CHANGELOG.md` — история улучшений: проблема → решение.
 - `references/site.md` — антибот, URL, API, разметка, ловушки; обновлять при изменении сайта.
-- `shared/EDClient.php` — конфиг, чтение (окно Chrome или curl), распознавание заглушек, парсеры (чистые функции), CLI-помощники.
-- `scripts/browser.cjs` — единственная точка работы с браузером: страница, JSON-API, скачивание файла через CDP.
+- `shared/EDClient.php` — конфиг, чтение (демон/окно Chrome или curl), распознавание заглушек, парсеры (чистые функции), CLI-помощники.
+- `scripts/cdp-lib.cjs` — общая CDP-логика: подключение, рабочая вкладка, запросы, команды окна.
+- `scripts/daemon.cjs` — демон: одно постоянное CDP-соединение с Chrome, unix-сокет, очередь запросов (Chrome спрашивает подтверждение на каждое новое соединение).
+- `scripts/browser.cjs` — разовый CLI поверх cdp-lib: запасное окно и отладка; в основном режиме не вызывается.
 
 Навык локальный: не публикуется на GitHub, поля `package` нет. Устанавливается симлинком в `.agents/skills/` проекта-потребителя.
 
 ## Архитектура
 
-- **Чтение**: `EDClient::fetch()` → при `cdpWs()` (настоящий Chrome: env `E_DISCLOSURE_CDP_WS` или файл `DevToolsActivePort` профиля) или `debug_port` (запасное окно) — `browserFetch()` (node + `browser.cjs`, тело через файл `/tmp`, метаданные JSON в stdout; рабочая вкладка — `worker_target_id` из конфига, сохраняется автоматически), иначе `fetchCurl()` (cookie; офлайн-тесты через `E_DISCLOSURE_BASE_URL`).
+- **Чтение**: `EDClient::fetch()` → при `cdpWs()` (настоящий Chrome: env `E_DISCLOSURE_CDP_WS` или файл `DevToolsActivePort` профиля) — `browserFetch()` через демон (`daemon.cjs`, одно соединение, NDJSON через unix-сокет `~/.cache/e-disclosure-core/daemon.sock`, тело через файл `/tmp`); при `debug_port` (запасное окно) — разовый `browser.cjs`; иначе `fetchCurl()` (cookie; офлайн-тесты через `E_DISCLOSURE_BASE_URL`). Рабочая вкладка — `worker_target_id` из конфига, сохраняется автоматически.
 - **Вкладка и фокус**: одна рабочая вкладка (targetId), без новых вкладок и активации окна; HTML — навигацией вкладки, API/файлы — `fetch` из неё. Активация (`toFront`) только для проверки. В обычном профиле Chrome проверка не появляется; в запасном окне вкладка должна быть видимой (в скрытой JS-challenge зависает).
 - **API**: `EDClient::api($path, $form, $captchaWait, $get)` — запрос изнутри страницы того же origin (`fetch` в контекстной вкладке): запросы мимо сетевого стека страницы получают 403. Ошибка — `EDException` с `state` и `hint`.
 - **Состояния** (`state()`): `content` | `challenge` | `captcha` | `forbidden` | `empty` | `short` | `http_N` | `no-browser`. `page()` бросает исключение на любом, кроме `content`.
