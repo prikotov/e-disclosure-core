@@ -5,7 +5,7 @@ license: MIT
 depends_on: []
 version: 0.1.0
 updated: 2026-12-04 04:30 UTC
-hash: db0bbd86345b64cbd4eed040b68659ddaee48677a0c26bcd52356feb21019d3f
+hash: b6c3ba70db5488fd3f287f9fbd2d99534f4f517d3f9ca751536d289badd9872b
 ---
 
 # E-Disclosure Core

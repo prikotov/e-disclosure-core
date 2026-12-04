@@ -15,7 +15,10 @@ $run = static function (string $script, string $args = '', array $env = []) use 
         $e .= $k . '=' . escapeshellarg($v) . ' ';
     }
     exec($e . 'php ' . escapeshellarg($scripts . '/' . $script) . ' ' . $args . ' 2>/dev/null', $o, $rc);
-    $j = json_decode((string)(end($o) ?: ''), true);
+    // stdout может быть многострочным (PRETTY_PRINT): берём от первой «{» до конца
+    $txt = implode("\n", $o);
+    $k = strpos($txt, '{');
+    $j = $k === false ? null : json_decode(substr($txt, $k), true);
     return [$rc, is_array($j) ? $j : null];
 };
 $noNet = ['E_DISCLOSURE_CORE_CONFIG' => '/nonexistent/e-disclosure.json', 'E_DISCLOSURE_COOKIE' => '', 'E_DISCLOSURE_CDP_PORT' => '1']; // порт 1 — ничего не слушает

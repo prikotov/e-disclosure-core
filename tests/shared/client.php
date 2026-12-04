@@ -22,9 +22,9 @@ check(EDClient::state(['body' => $fx('company-4834.html'), 'status' => 404]) ===
 check(EDClient::state(['body' => '', 'status' => 0, 'state' => 'no-browser']) === 'no-browser', 'state: no-browser из browser.cjs');
 
 // --- args(): --key value, --key=value, флаги, значения с дефиса ---
-$a = EDClient::args(['x', '--id=-Cp4FHiDXEUCkbiptKEYX-Cg-B-B', '--year', '2026', '--list', 'pos']);
+$a = EDClient::args(['x', 'pos', '--id=-Cp4FhiDXEUCkbiptKEYX-Cg-B-B', '--year', '2026', '--list']);
 check(($a['id'] ?? '') === '-Cp4FhiDXEUCkbiptKEYX-Cg-B-B', 'args: --key=value с дефисом в значении');
-check(($a['year'] ?? '') === '2026' && ($a['list'] ?? false) === true && $a['_'] === ['pos'], 'args: --key value, флаг, позиционные');
+check(($a['year'] ?? '') === '2026' && ($a['list'] ?? false) === true && $a['_'] === ['pos'], 'args: позиционные, --key value, флаг в конце');
 $a2 = EDClient::args(['x', '--id', '-Cp4FhiDXEUCkbiptKEYX-Cg-B-B']);
 check(($a2['id'] ?? '') === '-Cp4FhiDXEUCkbiptKEYX-Cg-B-B', 'args: значение, начинающееся с одного дефиса');
 

@@ -377,8 +377,9 @@ final class EDClient
             $form = null;
         }
         $r = self::browserFetch($url, $form, 60, $captchaWait, 'api');
-        if (self::debugPort() === null || ($r['state'] ?? '') === 'no-browser') {
-            // без окна: curl (для сайтов без антибота и офлайн-тестов через env E_DISCLOSURE_BASE_URL)
+        if (self::debugPort() === null) {
+            // окно не настроено вовсе: curl (для сайтов без антибота и офлайн-тестов через env E_DISCLOSURE_BASE_URL);
+            // настроено, но закрыто — остаёмся в no-browser, в сеть не идём
             $r = self::fetchCurl($url, $form, 60, ['Accept: application/json', 'X-Requested-With: XMLHttpRequest']);
         }
         $st = (string)($r['state'] ?? 'content'); // браузерный режим уже классифицировал JSON; curl-режим проверяет декодирование
