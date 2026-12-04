@@ -13,7 +13,9 @@ $lines = explode("
 ", $skill);
 check(($lines[0] ?? '') === '---', 'SKILL.md: frontmatter открывается');
 check(str_starts_with($lines[1] ?? '', 'name: e-disclosure-core'), 'SKILL.md: name');
-check(str_starts_with($lines[2] ?? '', 'description: '), 'SKILL.md: description');
+check(str_starts_with($lines[2] ?? '', 'description: "'), 'SKILL.md: description в кавычках (иначе «: » внутри ломает YAML, и pi навык не грузит)');
+check(str_ends_with(rtrim($lines[2] ?? ''), '"') && substr_count($lines[2] ?? '', '"') === 2, 'SKILL.md: description — одна пара кавычек, без внутренних');
+check(mb_strlen(trim(substr($lines[2] ?? '', 13), '"')) <= 1024, 'SKILL.md: description до 1024 символов');
 check(array_search('---', array_slice($lines, 1, 20), true) !== false, 'SKILL.md: frontmatter закрывается');
 foreach (['Когда использовать', 'Как использовать', 'Результат', 'Правила для агента'] as $h) {
     check(str_contains($skill, '## ' . $h), "SKILL.md: раздел {$h}");
