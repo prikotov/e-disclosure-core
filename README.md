@@ -1,63 +1,101 @@
-# E-Disclosure Core
+# e-disclosure-core
 
-> {{tagline}}
+Навык для ИИ-агентов: чтение официальных корпоративных событий эмитентов с **e-disclosure.ru** — Центра раскрытия корпоративной информации Интерфакса, уполномоченного Банком России. Новости и форумы пересказывают; сайт эмитента и ЦРКИ — первоисточник: сообщение о существенном факте с датой публикации и кодом.
 
-Этот навык для {{for-whom}}.
+## Зачем
 
-## Зачем это нужно
-
-- {{why-1}}
-- {{why-2}}
+- Новость или форум говорят «выкуп по 710,20» — первоисточник нужен, чтобы цитировать с кодом сообщения и датой: цена, дата собрания, фиксация реестра, повестка.
+- Агенту нужны предстоящие события по эмитенту: собрания, выплаты, оферты, делистинг — списком с датами.
+- Нужны отчёт эмитента за период, устав, материалы собрания — файлы.
+- Сайт закрыт антиботом: curl, headless Chrome и чужие cookie не работают. Навык знает единственный рабочий путь — окно Chrome, где человек один раз прошёл проверку.
 
 ## Что вы получите
 
 После установки агент сможет:
 
-- {{ability-1}}
-- {{ability-2}}
+- найти эмитента по названию и получить его код, ИНН, ОГРН, регистратор;
+- вывести существенные факты эмитента за год с фильтром по типу и периоду;
+- прочитать сообщение целиком с датой публикации, кодом и вложениями;
+- листать разделы документов (устав, отчётность, собрания акционеров, ст. 91 ФЗ об АО) и скачивать файлы;
+- читать ленту сообщений всех эмитентов за день.
 
 ## Зависимости
 
-{{dependencies}}
+- PHP 8.1+ (ext-curl, ext-mbstring, ext-posix), без composer.
+- google-chrome (или chromium), node и модуль `playwright` — для `session.php` (окно браузера) и чтения через него. Модуль ищется в `node_modules` проекта, затем в `~/.npm/_npx/*/node_modules`; задать явно — `E_DISCLOSURE_CORE_PLAYWRIGHT_MODULES`.
+- Рабочий стол пользователя (`$DISPLAY`): окно Chrome открывается на экране, проверку антибота проходит человек.
+- Другие навыки не обязательны. Тикер → название эмитента дают `tinvest-core`/`moex-iss-core`.
 
 ## Установка
 
-Навык совместим с различными ИИ-агентами. Примеры ниже — для каталога
-`.agents/skills`; для других инструментов смотрите их документацию по установке skills.
+Каталог навыка — симлинком в `.agents/skills/` проекта:
 
 ```bash
-# Клон в каталог skills проекта
-git clone https://github.com/prikotov/e-disclosure-core.git .agents/skills/e-disclosure-core
-
-# Или симлинк на существующий клон (в любом проекте)
-ln -s /path/to/e-disclosure-core .agents/skills/e-disclosure-core
+ln -s /path/to/e-disclosure-core /path/to/project/.agents/skills/e-disclosure-core
 ```
+
+Конфиг навыка — дотфайл в корне проекта (в `.gitignore`), пример — `.e-disclosure-core.config.example.json`:
+
+```json
+{
+  "debug_port": 9335,
+  "browser_pid": 12345,
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+  "session_profile": "/home/user/.cache/e-disclosure-core/chrome-profile",
+  "saved_at": "2026-12-04 02:38:17 UTC"
+}
+```
+
+Файл пишет `session.php --login`; права 0600. Секретов в нём нет: порт отладки локального Chrome и путь профиля. Профиль Chrome — `~/.cache/e-disclosure-core/chrome-profile` (env `E_DISCLOSURE_CORE_PROFILE`).
 
 ## Использование
 
-Навык работает через агента: после установки он узнаёт о нём из каталога
-`skills` и применяет, когда получает подходящий запрос. Примеры запросов:
-
+```bash
+php .agents/skills/e-disclosure-core/scripts/session.php --login   # открыть окно; пройти проверку в окне
+php .agents/skills/e-disclosure-core/scripts/search.php --query "Группа ЛСР"
+php .agents/skills/e-disclosure-core/scripts/events.php --id 4834 --year 2026 --type "собрани"
+php .agents/skills/e-disclosure-core/scripts/event.php --id=-Cp4FhiDXEUCkbiptKEYX-Cg-B-B --out /path/to/project/data/e-disclosure/2026-12-04/egm.txt
+php .agents/skills/e-disclosure-core/scripts/documents.php --id 4834 --type 5
+php .agents/skills/e-disclosure-core/scripts/download.php --file-id 1946061 --out /path/to/project/data/e-disclosure/2026-12-04/report.zip
+php .agents/skills/e-disclosure-core/scripts/session.php --check
 ```
-{{real-user-request}}
-```
 
-{{what-agent-does}}
+Запросы пользователю, которые агент выполняет навыком: «подтверди по первоисточнику цену выкупа ЛСР», «когда собрание и фиксация реестра», «скачай отчёт эмитента за 1 полугодие», «что раскрыли сегодня».
 
 ## Конфиг и секреты
 
-{{config-rules}}
+- `.e-disclosure-core.config.json` в корне проекта — порт открытого окна Chrome и путь профиля; пишет только `session.php`. В `.gitignore`, права 0600.
+- `E_DISCLOSURE_CORE_CONFIG` — путь к конфигу; `E_DISCLOSURE_CDP_PORT` — порт окна без конфига; `E_DISCLOSURE_CORE_CHROME` — путь к Chrome.
+- Токенов, паролей и ключей у навыка нет. Вход на сайт с логином не используется.
 
 ## Как устроено
 
-- {{how-1}}
+```
+e-disclosure-core/
+├── SKILL.md              # агенту: когда и как читать сайт
+├── scripts/
+│   ├── session.php       # --login / --check / --close: окно Chrome с remote-debugging
+│   ├── browser.cjs       # чтение страницы/API/файла через CDP изнутри окна (node, playwright)
+│   ├── search.php        # эмитенты по названию (api/search/companies)
+│   ├── company.php       # карточка эмитента и разделы
+│   ├── events.php        # события за год (api/events/page)
+│   ├── event.php         # текст сообщения
+│   ├── documents.php     # раздел документов
+│   ├── download.php      # скачать файл
+│   └── today.php         # лента событий дня
+├── shared/EDClient.php   # конфиг, чтение через окно или curl, распознавание заглушек, парсеры
+├── references/site.md    # антибот, URL, API, разметка, ловушки
+└── tests/                # php tests/run.php: фикстуры живого сайта 2026-12-04
+```
+
+Антибот сайта требует прохождения проверки при каждом запуске браузера и не принимает запросы вне окна. Поэтому `--login` запускает Chrome на рабочем столе, человек проходит проверку, окно остаётся открытым, а `browser.cjs` читает страницы и API через CDP вкладками. Скрипты — тонкие: `EDClient`-fetch → чистые функции разбора → JSON.
 
 ## Правила
 
-- {{rule-1}}
-
-Подробнее — [SKILL.md](SKILL.md).
+- Навык только читает. Вход с логином, подписки и платные сервисы сайта не использует.
+- Проверку антибота проходит человек; навык её не разгадывает и не обходит. Окно Chrome не закрывать — каждая новая проверка действие пользователя.
+- Один источник — один навык: только e-disclosure.ru. Поиск по текстам сообщений всех эмитентов (`/poisk-po-soobshheniyam`) и вторая площадка раскрытия (plus.rts.ru) не покрыты.
 
 ## Лицензия
 
-MIT
+MIT.

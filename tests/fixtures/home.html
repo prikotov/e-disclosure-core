@@ -1,0 +1,1784 @@
+<!DOCTYPE html><html browser="chrome" browser-version="157"><head>
+	<title>Интерфакс – Сервер раскрытия информации</title>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+	<meta name="viewport" content="width=device-width">
+	<link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+	<meta name="keywords" content="">
+	<meta name="description">
+	<meta name="SKYPE_TOOLBAR" content="SKYPE_TOOLBAR_PARSER_COMPATIBLE">
+	<meta name="format-detection" content="telephone=no">
+	<meta name="ver" content="3.57.0.639319248865708368_">
+	<link rel="stylesheet" href="/src/css/site.bundle.css?v=3.57.0.639319248865708368_">
+	
+
+<script type="text/javascript" async="" src="https://st.top100.ru/top100/top100.js"></script><script type="text/javascript" async="" src="https://top-fwz1.mail.ru/js/code.js"></script><script async="" src="https://mc.yandex.ru/metrika/tag.js"></script><script type="text/javascript">
+	var yandexMetrikaJsCounterId = 53780800;
+</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+	(function (m, e, t, r, i, k, a) {
+		m[i] = m[i]
+			|| function () {
+				(m[i].a = m[i].a || []).push(arguments);
+			};
+		m[i].l = 1 * new Date();
+		k = e.createElement(t),
+			a = e.getElementsByTagName(t)[0],
+			k.async = 1,
+			k.src = r,
+			a.parentNode.insertBefore(k, a);
+	})(window,
+		document,
+		"script",
+		"https://mc.yandex.ru/metrika/tag.js",
+		"ym");
+
+	ym(53780800, "init", {
+		clickmap: true,
+		trackLinks: true,
+		accurateTrackBounce: true
+	});
+</script>
+<!-- /Yandex.Metrika counter -->
+<!-- Rating@Mail.ru counter -->
+<script type="text/javascript">
+	//<![CDATA[
+	var _tmr = _tmr || [];
+	_tmr.push({ id: '650834', type: 'pageView', start: (new Date()).getTime() });
+	(function (d, w) {
+		var ts = d.createElement('script');
+		ts.type = 'text/javascript';
+		ts.async = true;
+		ts.src = (d.location.protocol === 'https:' ? 'https:' : 'http:') + '//top-fwz1.mail.ru/js/code.js';
+		var f = function () {
+			var s = d.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ts, s);
+		};
+		if (w.opera == "[object Opera]") {
+			d.addEventListener("DOMContentLoaded", f, false);
+		} else {
+			f();
+		}
+	})(document, window);
+			//]]></script>
+<!-- //Rating@Mail.ru counter -->
+
+    <script src="/src/js/require.min.js?v=3.57.0.639319248865708368_"></script>
+	
+<script type="text/javascript">
+	define("ed.snowfallSettings", function () { return { showSnowfall: false }; });
+</script>
+
+	
+	<script>
+		require(["/src/js/config.js?v=3.57.0.639319248865708368_"], _ => require(["/src/js/ed.start-page.js"]));
+	</script>
+	<script>window.yaContextCb = window.yaContextCb || []</script>
+	<script src="https://yandex.ru/ads/system/context.js" async=""></script>
+
+		<base href="https://e-disclosure.ru/" target="_self">
+		<style>
+			.site-page
+			{
+				overflow: hidden;
+			}
+		</style>
+<script type="text/javascript" charset="utf-8" async="" data-requirecontext="_" data-requiremodule="/src/js/config.js?v=3.57.0.639319248865708368_" src="/src/js/config.js?v=3.57.0.639319248865708368_"></script><link rel="preconnect" href="https://yastatic.net"><link rel="preconnect" href="https://avatars.mds.yandex.net"><link rel="preconnect" href="https://mc.yandex.ru"><link rel="preconnect" href="https://ads.adfox.ru"><link rel="preload" href="https://yastatic.net/s3/home/fonts/ys/3/text-variable-full.woff2" type="font/woff2" as="font" crossorigin="anonymous"><style id="ysTextCssRule">@font-face {
+        font-family: "YS Text Variable";
+        src: url("https://yastatic.net/s3/home/fonts/ys/3/text-variable-full.woff2") format("woff2");
+        font-weight: 400 700;
+        font-display: optional;
+    }</style><script async="" crossorigin="anonymous" src="https://yastatic.net/safeframe-bundles/0.89/host.js"></script><script type="text/javascript" charset="utf-8" async="" data-requirecontext="_" data-requiremodule="/src/js/ed.start-page.js" src="/src/js/ed.start-page.js?v=3.57.0.639319248865708368_"></script><script type="text/javascript" charset="utf-8" async="" data-requirecontext="_" data-requiremodule="ed.base-page" src="/src/js/ed.base-page.js?v=3.57.0.639319248865708368_"></script><script type="text/javascript" charset="utf-8" async="" data-requirecontext="_" data-requiremodule="ed.newsfeed" src="/src/js/ed.newsfeed.js?v=3.57.0.639319248865708368_"></script><script type="text/javascript" charset="utf-8" async="" data-requirecontext="_" data-requiremodule="jquery" src="/src/js/jquery.min.js?v=3.57.0.639319248865708368_"></script><script type="text/javascript" charset="utf-8" async="" data-requirecontext="_" data-requiremodule="ed.common" src="/src/js/ed.common.js?v=3.57.0.639319248865708368_"></script><script type="text/javascript" charset="utf-8" async="" data-requirecontext="_" data-requiremodule="ed.cookie-warning" src="/src/js/ed.cookie-warning.js?v=3.57.0.639319248865708368_"></script><script type="text/javascript" charset="utf-8" async="" data-requirecontext="_" data-requiremodule="ed.login" src="/src/js/ed.login.js?v=3.57.0.639319248865708368_"></script><script type="text/javascript" charset="utf-8" async="" data-requirecontext="_" data-requiremodule="ed.alert-service" src="/src/js/ed.alert-service.js?v=3.57.0.639319248865708368_"></script><script type="text/javascript" charset="utf-8" async="" data-requirecontext="_" data-requiremodule="ed.browser-detector" src="/src/js/ed.browser-detector.js?v=3.57.0.639319248865708368_"></script><script type="text/javascript" charset="utf-8" async="" data-requirecontext="_" data-requiremodule="ed.snowfall" src="/src/js/ed.snowfall.js?v=3.57.0.639319248865708368_"></script><script type="text/javascript" charset="utf-8" async="" data-requirecontext="_" data-requiremodule="ed.scroll-service" src="/src/js/ed.scroll-service.js?v=3.57.0.639319248865708368_"></script><script type="text/javascript" charset="utf-8" async="" data-requirecontext="_" data-requiremodule="ed.modal-window" src="/src/js/ed.modal-window.js?v=3.57.0.639319248865708368_"></script><script type="text/javascript" charset="utf-8" async="" data-requirecontext="_" data-requiremodule="ed.dropdown" src="/src/js/ed.dropdown.js?v=3.57.0.639319248865708368_"></script><style class="mb-style-tag">.UZznxc{width:100%;height:inherit;min-height:inherit;max-height:inherit}</style><style> .v87b46d02{position:fixed!important;margin:0 auto!important;-webkit-box-shadow:0 0 16px rgba(0,21,64,.15)!important;box-shadow:0 0 16px rgba(0,21,64,.15)!important;-webkit-box-sizing:border-box!important;box-sizing:border-box!important;border-style:solid!important} .v87b46d02.m4f03e1{border-radius:0!important} .v87b46d02.q64a3399c{background-color:#d1d6e0!important;border-color:#d1d6e0!important} .v87b46d02.q64a3399c.d9557bef7{background-color:#fff!important} .v87b46d02.d7a551be{background-color:#111!important;border-color:#111!important} .v87b46d02.r9b5bbc53{top:0!important} .v87b46d02.j84e60a20{bottom:0!important;--safe-area-inset-bottom:env(safe-area-inset-bottom, 0) !important;padding-bottom:env(safe-area-inset-bottom,0)!important;padding-bottom:var(--safe-area-inset-bottom,0)!important} .v87b46d02.j84e60a20.d9557bef7{padding:4px 18px!important} .v87b46d02.d9557bef7{border-radius:12px 12px 0 0!important} .abb333293{min-width:320px!important} .re9c37dc2{position:relative!important;max-width:100%!important;margin:0 auto!important;pointer-events:auto!important}.y3b1969a{max-height: 99px; width: 100vw; max-width: 100vw; border-left-width: 1px; border-right-width: 1px; border-top-width: 1px; border-bottom-width: 0px;} .x4caad9a0{position:absolute!important;right:var(--button-right)!important} .x4caad9a0.u93cac1d5, .x4caad9a0.u93cac1d5.hedc3bf63{top:var(--button-top)!important} .x4caad9a0.n6777d486{bottom:var(--button-bottom)!important;-webkit-transform:rotate(180deg)!important;transform:rotate(180deg)!important} .x4caad9a0.g42f3bd12{top:var(--button-top)!important;bottom:var(--button-bottom)!important} .h14d672f9 svg path:first-child{fill:#d1d6e0!important} .h14d672f9 svg path:last-child{fill:#575c66!important} .w16c2d0d5 svg path:first-child{fill:hsla(0,0%,100%,.87)!important} .sd608929b svg path:first-child, .w16c2d0d5 svg path:last-child{fill:#111!important} .sd608929b svg path:last-child{fill:hsla(0,0%,100%,.87)!important} .ba642e0c8{position:absolute!important;height:26px!important;width:50px!important;left:5px!important;top:-1px!important;pointer-events:auto!important;cursor:pointer!important} .kd3e9c3b0{position:absolute!important;top:calc(50% - 11px)!important;right:calc(50% - 10px)!important;background:none!important;font-family:YS Text Variable,YS Text,Arial,sans-serif!important} .kd3e9c3b0.n6777d486{-webkit-transform:rotate(180deg)!important;transform:rotate(180deg)!important} .hd72dd8e2 svg path:first-child{fill:#d1d6e0!important} .p8f285980 svg path:first-child{fill:#111!important} .h113ed09b{fill:#575c66!important} .x6c84ce39{color:hsla(0,0%,100%,.87)!important}</style></head>
+<body class="site-page" style="overflow: auto;">
+	
+
+<noscript>
+	<div>
+		<img src="https://mc.yandex.ru/watch/53780800" style="position: absolute; left: -9999px;" alt="" />
+	</div>
+	<div style="position: absolute; left: -10000px;">
+		<img src="//top-fwz1.mail.ru/counter?id=650834;js=na" style="border: 0;" height="1" width="1" alt="Рейтинг@Mail.ru" />
+	</div>
+	<img src="//counter.rambler.ru/top100.cnt?pid=2928424" alt="Топ-100" />
+</noscript>
+
+	
+<div class="login-window site-page__login-window" id="enter" style="display: none;">
+    <div class="login-window__title title_basic">
+        Вход
+        <div class="right">
+            <img src="/images/close.png" width="14" height="14" alt="Закрыть окно" style="cursor: pointer" id="closeLoginButton">
+        </div>
+    </div>
+    <div class="login-window__content">
+        <form id="loginForm" class="login-form">
+	        <input type="hidden" name="token" value="CyGGlKERold/3tfToNIsh7nHInsTLPQX3GpamAMeXas=">
+	        <div class="login-form__wrapper">
+                <div class="login-form__input-wrapper">Логин/ИНН: <input type="text" id="login" name="login" maxlength="50" class="login-form__input"></div>
+                <div class="login-form__input-wrapper">Пароль: <input type="password" name="password" id="password" class="login-form__input"></div>
+                <div class="login-form__errors"><span class="login-form__error login-form__error_hiden"></span></div>
+                <div style="text-align: center;">
+	                <button type="button" class="button button_bold login-form__login-button">Войти</button>
+                </div>
+                <div class="login-form__forgot-password">Забыли пароль? <a href="https://www.e-disclosure.ru/password-recovery">Восстановить пароль</a></div>
+            </div>
+        </form>
+    </div>
+</div>
+		<div id="page-loader" class="page-loader" style="display: none;">
+			<div class="page-loader__page-loader-inner">
+				<div class="loading-spinner"><div class="loading-spinner__loading-spinner-inner"><div><div></div></div><div><div></div></div><div><div></div></div><div><div></div></div><div><div></div></div><div><div></div></div><div><div></div></div><div><div></div></div><div><div></div></div><div><div></div></div></div></div>
+			</div>
+		</div>
+	<div class="site-page__body-inside">
+		<header class="site-header">
+			<div class="site-header__top">
+				<div class="site-header__site-logo">
+					<a href="/">
+						<img alt="Центр раскрытия " src="/images/logo.gif" width="40" height="40">
+					</a>
+				</div>
+				<div class="site-header__site-title">
+					<h1>
+						<a href="/">
+							ЦЕНТР&nbsp;РАСКРЫТИЯ<br><span>КОРПОРАТИВНОЙ&nbsp;ИНФОРМАЦИИ</span>
+						</a>
+					</h1>
+				</div>
+				<div class="site-header__ifax-logo">
+					<a href="http://www.interfax.ru">
+						<img alt="Интерфакс" src="/images/interfax.png" width="142" height="42">
+					</a>
+				</div>
+				<div class="site-header__contact">
+					Служба раскрытия информации:<br>
+					тел.: <strong>+7 (495) 787-5213, 8-800-200-4818 (в будни, с 08.00 до 20.00 мск)</strong>
+				</div>
+				<div class="site-header__reg">
+					<span style="vertical-align: middle;">Идентификационный код Распространителя информации №0003</span>
+					<button type="button" class="enter">Вход</button>
+					<a class="reg" href="https://emitent.e-disclosure.ru/registration">Регистрация</a>
+				</div>
+			</div>
+			
+<div id="menu_wrap">
+	<div id="menucontainer" style="padding: 0 1% 0 1%; display: flex; flex-direction: row;">
+		<ul id="menulist">
+					<li>
+						<a class="dash" href="/poisk-po-kompaniyam">поиск по компаниям</a>
+					</li>
+					<li>
+						<a class="dash" href="/poisk-po-soobshheniyam">поиск по сообщениям</a>
+					</li>
+					<li>
+							<a class="dash" href="#" onclick="return false;">
+								<img src="/images/open.png" width="8" height="6" alt="">&nbsp;сервисы для компаний
+							</a>
+                        <ul>
+									<li>
+											<a class="open" href="/servisy-dlya-kompanij/raskrytie-v-lente-novostej">раскрытие в ленте новостей</a>
+										<ul>
+												<li>
+													<a href="/servisy-dlya-kompanij/raskrytie-v-lente-novostej/informirovanie-birzhi">информирование биржи</a>
+												</li>
+												<li>
+													<a href="/servisy-dlya-kompanij/raskrytie-v-lente-novostej/prioritetnoe-raskrytie">приоритетное раскрытие</a>
+												</li>
+												<li>
+													<a href="/servisy-dlya-kompanij/raskrytie-v-lente-novostej/vizualizaciya-soobshhenij">визуализация сообщений</a>
+												</li>
+										</ul>
+									</li>
+									<li>
+											<a class="open" href="/servisy-dlya-kompanij/raskrytie-na-sajte">раскрытие на сайте</a>
+										<ul class="site-menu__item-260">
+												<li>
+													<a href="/servisy-dlya-kompanij/raskrytie-na-sajte/informirovanie-aktsionerov">информирование акционеров</a>
+												</li>
+												<li>
+													<a href="/servisy-dlya-kompanij/raskrytie-na-sajte/domen-tret'ego-urovnya">домен 3 уровня</a>
+												</li>
+												<li>
+													<a href="/servisy-dlya-kompanij/raskrytie-na-sajte/dobrovol'noe-raskrytie">добровольное раскрытие</a>
+												</li>
+												<li>
+													<a href="/servisy-dlya-kompanij/raskrytie-na-sajte/sub'ektam-rynka-ehlektroehnergii">субъектам рынка электроэнергии</a>
+												</li>
+										</ul>
+									</li>
+									<li>
+										<a href="/servisy-dlya-kompanij/raskrytie-pod-ehmbargo">раскрытие под эмбарго</a>
+									</li>
+									<li>
+										<a href="/servisy-dlya-kompanij/edinoe-okno-s-nrd">единое окно с нрд</a>
+									</li>
+									<li>
+										<a href="/servisy-dlya-kompanij/sinhronizaciya-i-otslezhivanie-publikacij">синхронизация и отслеживание публикаций</a>
+									</li>
+									<li>
+											<a class="open" href="/servisy-dlya-kompanij/elektronnaya-anketa">электронная анкета</a>
+										<ul>
+												<li>
+													<a href="/servisy-dlya-kompanij/elektronnaya-anketa/programma-dlya-sostavleniya-otcheta-ehmitenta">программа для составления отчета эмитента</a>
+												</li>
+												<li>
+													<a href="/servisy-dlya-kompanij/elektronnaya-anketa/programma-dlya-podgotovki-nefinansovoj-otchetnosti">программа для подготовки нефинансовой отчетности</a>
+												</li>
+										</ul>
+									</li>
+									<li>
+										<a href="/servisy-dlya-kompanij/servis-dlya-agentov-po-razmeshheniyu">сервис для агентов по размещению</a>
+									</li>
+									<li>
+										<a href="/servisy-dlya-kompanij/esg-raskrytie">esg-раскрытие</a>
+									</li>
+									<li>
+											<a class="open" href="/servisy-dlya-kompanij/ir-uslugi">ir-услуги</a>
+										<ul>
+												<li>
+													<a href="/servisy-dlya-kompanij/ir-uslugi/ir-uslugi">календарь инвестора</a>
+												</li>
+										</ul>
+									</li>
+						</ul>
+					</li>
+					<li>
+							<a class="dash" href="#" onclick="return false;">
+								<img src="/images/open.png" width="8" height="6" alt="">&nbsp;получение информации
+							</a>
+                        <ul>
+									<li>
+										<a href="/poluchenie-informacii/shlyuz-api">шлюз (api)</a>
+									</li>
+									<li>
+										<a href="/poluchenie-informacii/email-rassylka">email-рассылка</a>
+									</li>
+									<li>
+										<a href="/poluchenie-informacii/vygruzka-na-ftp">выгрузка на ftp</a>
+									</li>
+									<li>
+										<a href="/poluchenie-informacii/otchеt-po-soobshheniyam">отчет по сообщениям</a>
+									</li>
+						</ul>
+					</li>
+					<li>
+							<a class="dash" href="#" onclick="return false;">
+								<img src="/images/open.png" width="8" height="6" alt="">&nbsp;все о раскрытии
+							</a>
+                        <ul>
+									<li>
+										<a href="/vse-o-raskrytii/vestnik-centra-raskrytiya-informacii">вестник центра раскрытия информации</a>
+									</li>
+									<li>
+										<a href="/vse-o-raskrytii/reglament-raskrytiya">технические условия</a>
+									</li>
+									<li>
+										<a href="/vse-o-raskrytii/kontrol-za-insayderskoy-informaciey">контроль за инсайдерской информацией</a>
+									</li>
+									<li>
+										<a href="/vse-o-raskrytii/primenenie-elektronnoj-podpisi">применение электронной подписи</a>
+									</li>
+									<li>
+										<a href="/vse-o-raskrytii/normativnye-dokumenty">нормативные документы</a>
+									</li>
+									<li>
+										<a href="/vse-o-raskrytii/nashi-publikatsii">наши публикации</a>
+									</li>
+									<li>
+											<a class="open" href="/vse-o-raskrytii/premiya-za-otkrytost'">премия за открытость</a>
+										<ul>
+												<li>
+													<a href="/vse-o-raskrytii/premiya-za-otkrytost'/o-premii">о премии</a>
+												</li>
+												<li>
+													<a href="/vse-o-raskrytii/premiya-za-otkrytost'/kompanuii-pobediteli">компании-победители</a>
+												</li>
+												<li>
+													<a href="/vse-o-raskrytii/premiya-za-otkrytost'/press-relizy">пресс-релизы</a>
+												</li>
+										</ul>
+									</li>
+									<li>
+										<a href="/vse-o-raskrytii/faq">вопросы и ответы</a>
+									</li>
+						</ul>
+					</li>
+					<li>
+							<a class="dash" href="#" onclick="return false;">
+								<img src="/images/open.png" width="8" height="6" alt="">&nbsp;о проекте
+							</a>
+                        <ul class="site-menu__items_about-project">
+									<li>
+										<a href="/o-proekte/o-proekte">о проекте</a>
+									</li>
+									<li>
+										<a href="/o-proekte/rekvizity">реквизиты</a>
+									</li>
+									<li>
+										<a href="/o-proekte/reklama-na-sajte">реклама на сайте</a>
+									</li>
+						</ul>
+					</li>
+		</ul>
+		<div style="flex: 1;"></div>
+		<div style="padding-top: 5px;">
+			<a href="https://t.me/edisclosure" target="_blank" title="telegram">
+				<img src="/images/telegram_icon.png" width="30" height="30">
+			</a>
+		</div>
+	</div>
+</div>		</header>
+		<div class="site-middle">
+			
+
+
+
+<div class="start-inside site-middle__start-inside">
+	<div class="last30 start-inside__last30">
+		<div class="last30__inside">
+			
+
+
+<div class="title_light"><strong>О чём сообщают компании</strong> (количество сообщений за последние сутки)</div>
+<div class="cont_diagram_wrap">
+    <table class="cont_diagram noBorderTbl" style="height: 103px; width: 100%">
+        <tbody><tr>
+                <td class="dash">
+                    <table class="noBorderTbl" style="width:100%">
+                        <tbody><tr>
+                            <td>15</td>
+                        </tr>
+                        <tr>
+                            <td style="height:8px" class="col_bg">&nbsp;</td>
+                        </tr>
+                    </tbody></table>
+                </td>
+                <td class="dash">
+                    <table class="noBorderTbl" style="width:100%">
+                        <tbody><tr>
+                            <td>28</td>
+                        </tr>
+                        <tr>
+                            <td style="height:14px" class="col_bg">&nbsp;</td>
+                        </tr>
+                    </tbody></table>
+                </td>
+                <td class="dash">
+                    <table class="noBorderTbl" style="width:100%">
+                        <tbody><tr>
+                            <td>74</td>
+                        </tr>
+                        <tr>
+                            <td style="height:39px" class="col_bg">&nbsp;</td>
+                        </tr>
+                    </tbody></table>
+                </td>
+                <td class="dash">
+                    <table class="noBorderTbl" style="width:100%">
+                        <tbody><tr>
+                            <td>150</td>
+                        </tr>
+                        <tr>
+                            <td style="height:80px" class="col_bg">&nbsp;</td>
+                        </tr>
+                    </tbody></table>
+                </td>
+        </tr>
+    </tbody></table>
+</div>
+<table class="text noBorderTbl" style="margin-bottom: 10px; width:100%">
+    <tbody><tr>
+            <td>Сделки</td>
+            <td>Эмиссия ценных бумаг</td>
+            <td>Решения органов управления</td>
+            <td>Выплата доходов и исполнение обязательств</td>
+    </tr>
+</tbody></table>
+<p style="text-align: right">
+    <a href="/poisk-po-soobshheniyam" class="button button_bold">Поиск по сообщениям</a>
+</p>
+
+			<div style="text-align: center;">
+				<div id="adfox_168173331060091344" class="banner440"></div>
+			</div>
+			
+
+<div class="title_dark">Лента новостей — сообщения субъектов раскрытия</div>
+<form id="newsfeedSearchForm" class="search-form" method="post" action="/search/newsfeed">
+    <div class="search-form__row newsfeed-search-form__row">
+        <span class="search-form__field-name newsfeed-search-form__field-name">Название компании:</span>
+        <div class="search-form__field-value">
+            <input name="query" type="text" id="query" class="newsfeed-search-form__text-input" maxlength="300">
+        </div>
+    </div>
+    <div class="search-form__row newsfeed-search-form__row-comment">
+        <span class="search-form__comment newsfeed-search-form__comment">наименование, или ФИО руководителя, или код</span>
+    </div>
+    <div class="search-form__row newsfeed-search-form__row">
+        <span class="search-form__field-name newsfeed-search-form__field-name">Сектор экономики:</span>
+        <div class="search-form__field-value">
+            <div class="ed-dropdown newsfeed-search-form__select-input">
+    <div class="ed-dropdown__header" style="padding-right: 15px;">
+        <div title="Все">Все</div>
+    </div>
+    <div class="ed-dropdown__options ed-dropdown__options_hidden"><div class="ed-dropdown__option ed-dropdown__option_selected" data-name="Все" data-value="-1" data-selected="true" data-index="0">Все</div><div class="ed-dropdown__option" data-name="Банки " data-value="1" data-selected="false" data-index="1">Банки </div><div class="ed-dropdown__option" data-name="Деревообрабатывающая и ЦБ промышленность" data-value="14" data-selected="false" data-index="2">Деревообрабатывающая и ЦБ промышленность</div><div class="ed-dropdown__option" data-name="Инвестиционные компании" data-value="21" data-selected="false" data-index="3">Инвестиционные компании</div><div class="ed-dropdown__option" data-name="Легкая промышленность" data-value="3" data-selected="false" data-index="4">Легкая промышленность</div><div class="ed-dropdown__option" data-name="Машиностроение" data-value="2" data-selected="false" data-index="5">Машиностроение</div><div class="ed-dropdown__option" data-name="Научно-исследовательские организации" data-value="19" data-selected="false" data-index="6">Научно-исследовательские организации</div><div class="ed-dropdown__option" data-name="Нефтегазодобыча и нефтепереработка" data-value="6" data-selected="false" data-index="7">Нефтегазодобыча и нефтепереработка</div><div class="ed-dropdown__option" data-name="Пищевая промышленность" data-value="8" data-selected="false" data-index="8">Пищевая промышленность</div><div class="ed-dropdown__option" data-name="Производство строительных материалов" data-value="15" data-selected="false" data-index="9">Производство строительных материалов</div><div class="ed-dropdown__option" data-name="Связь" data-value="7" data-selected="false" data-index="10">Связь</div><div class="ed-dropdown__option" data-name="Сельское хозяйство" data-value="16" data-selected="false" data-index="11">Сельское хозяйство</div><div class="ed-dropdown__option" data-name="Страховые компании" data-value="22" data-selected="false" data-index="12">Страховые компании</div><div class="ed-dropdown__option" data-name="Строительство" data-value="18" data-selected="false" data-index="13">Строительство</div><div class="ed-dropdown__option" data-name="Топливная промышленность" data-value="12" data-selected="false" data-index="14">Топливная промышленность</div><div class="ed-dropdown__option" data-name="Торговля" data-value="10" data-selected="false" data-index="15">Торговля</div><div class="ed-dropdown__option" data-name="Транспорт" data-value="17" data-selected="false" data-index="16">Транспорт</div><div class="ed-dropdown__option" data-name="Услуги" data-value="20" data-selected="false" data-index="17">Услуги</div><div class="ed-dropdown__option" data-name="Химическая промышленность" data-value="13" data-selected="false" data-index="18">Химическая промышленность</div><div class="ed-dropdown__option" data-name="Холдинги и управляющие компании" data-value="11" data-selected="false" data-index="19">Холдинги и управляющие компании</div><div class="ed-dropdown__option" data-name="Черная и цветная металлургия" data-value="4" data-selected="false" data-index="20">Черная и цветная металлургия</div><div class="ed-dropdown__option" data-name="Электроэнергетика" data-value="5" data-selected="false" data-index="21">Электроэнергетика</div><div class="ed-dropdown__option" data-name="Иное" data-value="9" data-selected="false" data-index="22">Иное</div></div>
+</div><select id="branches" name="branches" class="newsfeed-search-form__select-input" autocomplete="off" style="display: none;">
+                    <option value="-1">Все</option>
+                    <option value="1">Банки </option>
+                    <option value="14">Деревообрабатывающая и ЦБ промышленность</option>
+                    <option value="21">Инвестиционные компании</option>
+                    <option value="3">Легкая промышленность</option>
+                    <option value="2">Машиностроение</option>
+                    <option value="19">Научно-исследовательские организации</option>
+                    <option value="6">Нефтегазодобыча и нефтепереработка</option>
+                    <option value="8">Пищевая промышленность</option>
+                    <option value="15">Производство строительных материалов</option>
+                    <option value="7">Связь</option>
+                    <option value="16">Сельское хозяйство</option>
+                    <option value="22">Страховые компании</option>
+                    <option value="18">Строительство</option>
+                    <option value="12">Топливная промышленность</option>
+                    <option value="10">Торговля</option>
+                    <option value="17">Транспорт</option>
+                    <option value="20">Услуги</option>
+                    <option value="13">Химическая промышленность</option>
+                    <option value="11">Холдинги и управляющие компании</option>
+                    <option value="4">Черная и цветная металлургия</option>
+                    <option value="5">Электроэнергетика</option>
+                    <option value="9">Иное</option>
+            </select>
+        </div>
+    </div>
+    <div class="search-form__row newsfeed-search-form__row">
+        <span class="search-form__field-name newsfeed-search-form__field-name">Группа событий:</span>
+        <div class="search-form__field-value">
+            <div class="ed-dropdown full">
+    <div class="ed-dropdown__header" style="padding-right: 15px;">
+        <div title="Все">Все</div>
+    </div>
+    <div class="ed-dropdown__options ed-dropdown__options_hidden"><div class="ed-dropdown__option ed-dropdown__option_selected" data-name="Все" data-value="-1" data-selected="true" data-index="0">Все</div><div class="ed-dropdown__option" data-name="Эмиссия ценных бумаг" data-value="1" data-selected="false" data-index="1">Эмиссия ценных бумаг</div><div class="ed-dropdown__option" data-name="Подконтрольные организации" data-value="2" data-selected="false" data-index="2">Подконтрольные организации</div><div class="ed-dropdown__option" data-name="Раскрытие годовых отчетов" data-value="3" data-selected="false" data-index="3">Раскрытие годовых отчетов</div><div class="ed-dropdown__option" data-name="Раскрытие финансовой отчетности" data-value="4" data-selected="false" data-index="4">Раскрытие финансовой отчетности</div><div class="ed-dropdown__option" data-name="Решения органов управления" data-value="5" data-selected="false" data-index="5">Решения органов управления</div><div class="ed-dropdown__option" data-name="Раскрытие ежеквартальных отчетов" data-value="6" data-selected="false" data-index="6">Раскрытие ежеквартальных отчетов</div><div class="ed-dropdown__option" data-name="Раскрытие списков аффилированных лиц" data-value="7" data-selected="false" data-index="7">Раскрытие списков аффилированных лиц</div><div class="ed-dropdown__option" data-name="Ликвидация, реорганизация, банкротства, иски" data-value="8" data-selected="false" data-index="8">Ликвидация, реорганизация, банкротства, иски</div><div class="ed-dropdown__option" data-name="Выплата доходов и исполнение обязательств" data-value="9" data-selected="false" data-index="9">Выплата доходов и исполнение обязательств</div><div class="ed-dropdown__option" data-name="Листинг/делистинг и публичное обращение" data-value="10" data-selected="false" data-index="10">Листинг/делистинг и публичное обращение</div><div class="ed-dropdown__option" data-name="Контролирующие лица" data-value="11" data-selected="false" data-index="11">Контролирующие лица</div><div class="ed-dropdown__option" data-name="Сделки" data-value="12" data-selected="false" data-index="12">Сделки</div><div class="ed-dropdown__option" data-name="Рейтинги" data-value="13" data-selected="false" data-index="13">Рейтинги</div><div class="ed-dropdown__option" data-name="Обеспечители по облигациям" data-value="14" data-selected="false" data-index="14">Обеспечители по облигациям</div></div>
+</div><select id="eventGroups" name="eventGroups" class="full" autocomplete="off" style="display: none;">
+                    <option value="-1">Все</option>
+                    <option value="1">Эмиссия ценных бумаг</option>
+                    <option value="2">Подконтрольные организации</option>
+                    <option value="3">Раскрытие годовых отчетов</option>
+                    <option value="4">Раскрытие финансовой отчетности</option>
+                    <option value="5">Решения органов управления</option>
+                    <option value="6">Раскрытие ежеквартальных отчетов</option>
+                    <option value="7">Раскрытие списков аффилированных лиц</option>
+                    <option value="8">Ликвидация, реорганизация, банкротства, иски</option>
+                    <option value="9">Выплата доходов и исполнение обязательств</option>
+                    <option value="10">Листинг/делистинг и публичное обращение</option>
+                    <option value="11">Контролирующие лица</option>
+                    <option value="12">Сделки</option>
+                    <option value="13">Рейтинги</option>
+                    <option value="14">Обеспечители по облигациям</option>
+            </select>
+        </div>
+        <div class="search-form__buttons newsfeed-search-form__buttons">
+            <button type="button" class="button" id="sendButton">Искать</button>
+        </div>
+    </div>
+</form>
+
+			
+
+<div class="table table_full last30__table table_top-events-list">
+    <div class="table__body">
+                <div class="table__row table__row_is-separator">
+                    <div class="table__cell">
+                        <span>03.12.2026</span>
+                        <hr>
+                    </div>
+                </div>
+            <div class="table__row">
+                <div class="table__cell">
+                        <div class="table">
+                            <div class="table__body">
+                                <div class="table__row">
+                                    <div class="table__cell" style="width: 48px;">19:35</div>
+                                    <div class="table__cell">
+                                        <a href="https://e-disclosure.ru/portal/company.aspx?id=38038" target="_blank">ПАО «Сегежа Групп»</a>
+                                        <br>
+                                        <a href="https://e-disclosure.ru/portal/event.aspx?EventId=FsrBBuTB7kaVxUPmqX4lUg-B-B" style="color: black" target="_blank">Включение эмиссионных ценных бумаг эмитента в список ценных бумаг, допущенных к торгам российским организатором торговли</a>
+                                        <span class="graytext">ИНТЕРФАКС</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                </div>         
+            </div>
+            <div class="table__row">
+                <div class="table__cell">
+                        <div class="table">
+                            <div class="table__body">
+                                <div class="table__row">
+                                    <div class="table__cell" style="width: 48px;">19:35</div>
+                                    <div class="table__cell">
+                                        <a href="https://e-disclosure.ru/portal/company.aspx?id=38038" target="_blank">ПАО «Сегежа Групп»</a>
+                                        <br>
+                                        <a href="https://e-disclosure.ru/portal/event.aspx?EventId=cCzHv7fRfES6SybSebvTBw-B-B" style="color: black" target="_blank">Регистрация выпуска (дополнительного выпуска) ценных бумаг</a>
+                                        <span class="graytext">ИНТЕРФАКС</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                </div>         
+            </div>
+            <div class="table__row">
+                <div class="table__cell">
+                        <div class="table">
+                            <div class="table__body">
+                                <div class="table__row">
+                                    <div class="table__cell" style="width: 48px;">19:30</div>
+                                    <div class="table__cell">
+                                        <a href="https://e-disclosure.ru/portal/company.aspx?id=38038" target="_blank">ПАО «Сегежа Групп»</a>
+                                        <br>
+                                        <a href="https://e-disclosure.ru/portal/event.aspx?EventId=JkJYA03P4EKMnuKP3ndSnQ-B-B" style="color: black" target="_blank">Выплаченные доходы или иные выплаты, причитающиеся владельцам ценных бумаг эмитента</a>
+                                        <span class="graytext">ИНТЕРФАКС</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                </div>         
+            </div>
+            <div class="table__row">
+                <div class="table__cell">
+                        <div class="table">
+                            <div class="table__body">
+                                <div class="table__row">
+                                    <div class="table__cell" style="width: 48px;">19:30</div>
+                                    <div class="table__cell">
+                                        <a href="https://e-disclosure.ru/portal/company.aspx?id=38038" target="_blank">ПАО «Сегежа Групп»</a>
+                                        <br>
+                                        <a href="https://e-disclosure.ru/portal/event.aspx?EventId=XIkFd-A-CyQUK-CUFgONWgEdA-B-B" style="color: black" target="_blank">Выплаченные доходы или иные выплаты, причитающиеся владельцам ценных бумаг эмитента</a>
+                                        <span class="graytext">ИНТЕРФАКС</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                </div>         
+            </div>
+            <div class="table__row">
+                <div class="table__cell">
+                        <div class="table">
+                            <div class="table__body">
+                                <div class="table__row">
+                                    <div class="table__cell" style="width: 48px;">19:23</div>
+                                    <div class="table__cell">
+                                        <a href="https://e-disclosure.ru/portal/company.aspx?id=39095" target="_blank">АО "АВТОАССИСТАНС"</a>
+                                        <br>
+                                        <a href="https://e-disclosure.ru/portal/event.aspx?EventId=LGpvN4QszUGnJ3PYMW-Cm4w-B-B" style="color: black" target="_blank">События (действия), оказывающие, по мнению эмитента, существенное влияние на стоимость или котировки его ценных бумаг</a>
+                                        <span class="graytext">ИНТЕРФАКС</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                </div>         
+            </div>
+            <div class="table__row">
+                <div class="table__cell">
+                        <div class="table">
+                            <div class="table__body">
+                                <div class="table__row">
+                                    <div class="table__cell" style="width: 48px;">19:15</div>
+                                    <div class="table__cell">
+                                        <a href="https://e-disclosure.ru/portal/company.aspx?id=39465" target="_blank">ООО ПКО "Защита онлайн"</a>
+                                        <br>
+                                        <a href="https://e-disclosure.ru/portal/event.aspx?EventId=dfs5-Cs-Cx-C0yH8wo3buoOlg-B-B" style="color: black" target="_blank">Выплаченные доходы или иные выплаты, причитающиеся владельцам ценных бумаг эмитента</a>
+                                        <span class="graytext">ИНТЕРФАКС</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                </div>         
+            </div>
+            <div class="table__row">
+                <div class="table__cell">
+                        <div class="table">
+                            <div class="table__body">
+                                <div class="table__row">
+                                    <div class="table__cell" style="width: 48px;">19:15</div>
+                                    <div class="table__cell">
+                                        <a href="https://e-disclosure.ru/portal/company.aspx?id=1411" target="_blank">ПАО "Южный Кузбасс"</a>
+                                        <br>
+                                        <a href="https://e-disclosure.ru/portal/event.aspx?EventId=2zwXxfu4zkO4YvC1spr0cw-B-B" style="color: black" target="_blank">Совершение эмитентом сделки, в совершении которой имеется заинтересованность</a>
+                                        <span class="graytext">ИНТЕРФАКС</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                </div>         
+            </div>
+            <div class="table__row">
+                <div class="table__cell">
+                        <div class="table">
+                            <div class="table__body">
+                                <div class="table__row">
+                                    <div class="table__cell" style="width: 48px;">19:10</div>
+                                    <div class="table__cell">
+                                        <a href="https://e-disclosure.ru/portal/company.aspx?id=38213" target="_blank">ООО «РСХБ Управление Активами»</a>
+                                        <br>
+                                        <a href="https://e-disclosure.ru/portal/event.aspx?EventId=v1AJ-CwCaYUq2onwdM6LWeA-B-B" style="color: black" target="_blank">Стоимость чистых активов и расчетная стоимость инвестиционного пая</a>
+                                        <span class="graytext">ИНТЕРФАКС</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                </div>         
+            </div>
+            <div class="table__row">
+                <div class="table__cell">
+                        <div class="table">
+                            <div class="table__body">
+                                <div class="table__row">
+                                    <div class="table__cell" style="width: 48px;">19:02</div>
+                                    <div class="table__cell">
+                                        <a href="https://e-disclosure.ru/portal/company.aspx?id=38213" target="_blank">ООО «РСХБ Управление Активами»</a>
+                                        <br>
+                                        <a href="https://e-disclosure.ru/portal/event.aspx?EventId=YmxU77Yw30iy-AegqestaVQ-B-B" style="color: black" target="_blank">Стоимость чистых активов и расчетная стоимость инвестиционного пая</a>
+                                        <span class="graytext">ИНТЕРФАКС</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                </div>         
+            </div>
+            <div class="table__row">
+                <div class="table__cell">
+                        <div class="table">
+                            <div class="table__body">
+                                <div class="table__row">
+                                    <div class="table__cell" style="width: 48px;">19:02</div>
+                                    <div class="table__cell">
+                                        <a href="https://e-disclosure.ru/portal/company.aspx?id=38213" target="_blank">ООО «РСХБ Управление Активами»</a>
+                                        <br>
+                                        <a href="https://e-disclosure.ru/portal/event.aspx?EventId=3lqYX30pK0WmEjUxH1gvIg-B-B" style="color: black" target="_blank">Стоимость чистых активов и расчетная стоимость инвестиционного пая</a>
+                                        <span class="graytext">ИНТЕРФАКС</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                </div>         
+            </div>
+            <div class="table__row">
+                <div class="table__cell">
+                        <div class="table">
+                            <div class="table__body">
+                                <div class="table__row">
+                                    <div class="table__cell" style="width: 48px;">19:02</div>
+                                    <div class="table__cell">
+                                        <a href="https://e-disclosure.ru/portal/company.aspx?id=38213" target="_blank">ООО «РСХБ Управление Активами»</a>
+                                        <br>
+                                        <a href="https://e-disclosure.ru/portal/event.aspx?EventId=J-CEmf0VaW0WNG3m6beHhgg-B-B" style="color: black" target="_blank">Стоимость чистых активов и расчетная стоимость инвестиционного пая</a>
+                                        <span class="graytext">ИНТЕРФАКС</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                </div>         
+            </div>
+            <div class="table__row">
+                <div class="table__cell">
+                        <div class="table">
+                            <div class="table__body">
+                                <div class="table__row">
+                                    <div class="table__cell" style="width: 48px;">19:02</div>
+                                    <div class="table__cell">
+                                        <a href="https://e-disclosure.ru/portal/company.aspx?id=1210" target="_blank">Банк ВТБ (ПАО)</a>
+                                        <br>
+                                        <a href="https://e-disclosure.ru/portal/event.aspx?EventId=DvCAcU8mAEyEBXWruBSE4w-B-B" style="color: black" target="_blank">События (действия), оказывающие, по мнению эмитента, существенное влияние на стоимость или котировки его ценных бумаг</a>
+                                        <span class="graytext">ИНТЕРФАКС</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                </div>         
+            </div>
+            <div class="table__row">
+                <div class="table__cell">
+                        <div class="table">
+                            <div class="table__body">
+                                <div class="table__row">
+                                    <div class="table__cell" style="width: 48px;">19:01</div>
+                                    <div class="table__cell">
+                                        <a href="https://e-disclosure.ru/portal/company.aspx?id=37468" target="_blank">ПАО "Группа Ренессанс Страхование"</a>
+                                        <br>
+                                        <a href="https://e-disclosure.ru/portal/event.aspx?EventId=M4Ah7khCDkOMEAm-AE-AY2Fw-B-B" style="color: black" target="_blank">Приобретение подконтрольной эмитенту организацией голосующих акций (долей) эмитента или депозитарных расписок на акции эмитента</a>
+                                        <span class="graytext">ИНТЕРФАКС</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                </div>         
+            </div>
+            <div class="table__row">
+                <div class="table__cell">
+                        <div class="table">
+                            <div class="table__body">
+                                <div class="table__row">
+                                    <div class="table__cell" style="width: 48px;">19:00</div>
+                                    <div class="table__cell">
+                                        <a href="https://e-disclosure.ru/portal/company.aspx?id=1210" target="_blank">Банк ВТБ (ПАО)</a>
+                                        <br>
+                                        <a href="https://e-disclosure.ru/portal/event.aspx?EventId=vM8KcAL95EWKit-Cri88brA-B-B" style="color: black" target="_blank">Дата начала размещения ценных бумаг</a>
+                                        <span class="graytext">ИНТЕРФАКС</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                </div>         
+            </div>
+            <div class="table__row">
+                <div class="table__cell">
+                        <div class="table">
+                            <div class="table__body">
+                                <div class="table__row">
+                                    <div class="table__cell" style="width: 48px;">18:59</div>
+                                    <div class="table__cell">
+                                        <a href="https://e-disclosure.ru/portal/company.aspx?id=37468" target="_blank">ПАО "Группа Ренессанс Страхование"</a>
+                                        <br>
+                                        <a href="https://e-disclosure.ru/portal/event.aspx?EventId=Ky5XEk7CTECQaPu50jk-Aww-B-B" style="color: black" target="_blank">Приобретение подконтрольной эмитенту организацией голосующих акций (долей) эмитента или депозитарных расписок на акции эмитента</a>
+                                        <span class="graytext">ИНТЕРФАКС</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                </div>         
+            </div>
+            <div class="table__row">
+                <div class="table__cell">
+                        <div class="table">
+                            <div class="table__body">
+                                <div class="table__row">
+                                    <div class="table__cell" style="width: 48px;">18:57</div>
+                                    <div class="table__cell">
+                                        <a href="https://e-disclosure.ru/portal/company.aspx?id=37468" target="_blank">ПАО "Группа Ренессанс Страхование"</a>
+                                        <br>
+                                        <a href="https://e-disclosure.ru/portal/event.aspx?EventId=Csroq33wvEyKbC1q2fscNA-B-B" style="color: black" target="_blank">Приобретение подконтрольной эмитенту организацией голосующих акций (долей) эмитента или депозитарных расписок на акции эмитента</a>
+                                        <span class="graytext">ИНТЕРФАКС</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                </div>         
+            </div>
+            <div class="table__row">
+                <div class="table__cell">
+                        <div class="table">
+                            <div class="table__body">
+                                <div class="table__row">
+                                    <div class="table__cell" style="width: 48px;">18:55</div>
+                                    <div class="table__cell">
+                                        <a href="https://e-disclosure.ru/portal/company.aspx?id=37468" target="_blank">ПАО "Группа Ренессанс Страхование"</a>
+                                        <br>
+                                        <a href="https://e-disclosure.ru/portal/event.aspx?EventId=p-Ap-AiTMWGkmTu-AWgOE-AOxw-B-B" style="color: black" target="_blank">Приобретение подконтрольной эмитенту организацией голосующих акций (долей) эмитента или депозитарных расписок на акции эмитента</a>
+                                        <span class="graytext">ИНТЕРФАКС</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                </div>         
+            </div>
+            <div class="table__row">
+                <div class="table__cell">
+                        <div class="table">
+                            <div class="table__body">
+                                <div class="table__row">
+                                    <div class="table__cell" style="width: 48px;">18:54</div>
+                                    <div class="table__cell">
+                                        <a href="https://e-disclosure.ru/portal/company.aspx?id=11678" target="_blank">АО "СОЛИД Менеджмент"</a>
+                                        <br>
+                                        <a href="https://e-disclosure.ru/portal/event.aspx?EventId=6aVXTaGb6EyeMnU2Co-CJSw-B-B" style="color: black" target="_blank">Стоимость чистых активов и расчетная стоимость инвестиционного пая</a>
+                                        <span class="graytext">SKRIN</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                </div>         
+            </div>
+            <div class="table__row">
+                <div class="table__cell">
+                        <div class="table">
+                            <div class="table__body">
+                                <div class="table__row">
+                                    <div class="table__cell" style="width: 48px;">18:51</div>
+                                    <div class="table__cell">
+                                        <a href="https://e-disclosure.ru/portal/company.aspx?id=38213" target="_blank">ООО «РСХБ Управление Активами»</a>
+                                        <br>
+                                        <a href="https://e-disclosure.ru/portal/event.aspx?EventId=d6SrsHYqO0qfWgMcXtVXhg-B-B" style="color: black" target="_blank">Стоимость чистых активов и расчетная стоимость инвестиционного пая</a>
+                                        <span class="graytext">ИНТЕРФАКС</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                </div>         
+            </div>
+            <div class="table__row">
+                <div class="table__cell">
+                        <div class="table">
+                            <div class="table__body">
+                                <div class="table__row">
+                                    <div class="table__cell" style="width: 48px;">18:51</div>
+                                    <div class="table__cell">
+                                        <a href="https://e-disclosure.ru/portal/company.aspx?id=38213" target="_blank">ООО «РСХБ Управление Активами»</a>
+                                        <br>
+                                        <a href="https://e-disclosure.ru/portal/event.aspx?EventId=tCER4CjZEkKi8yIQ8JXTlQ-B-B" style="color: black" target="_blank">Стоимость чистых активов и расчетная стоимость инвестиционного пая</a>
+                                        <span class="graytext">ИНТЕРФАКС</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                </div>         
+            </div>
+            <div class="table__row">
+                <div class="table__cell">
+                        <div class="table">
+                            <div class="table__body">
+                                <div class="table__row">
+                                    <div class="table__cell" style="width: 48px;">18:47</div>
+                                    <div class="table__cell">
+                                        <a href="https://e-disclosure.ru/portal/company.aspx?id=38213" target="_blank">ООО «РСХБ Управление Активами»</a>
+                                        <br>
+                                        <a href="https://e-disclosure.ru/portal/event.aspx?EventId=FOvLi0sUD0GrkvrNaVEjww-B-B" style="color: black" target="_blank">Стоимость чистых активов и расчетная стоимость инвестиционного пая</a>
+                                        <span class="graytext">ИНТЕРФАКС</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                </div>         
+            </div>
+            <div class="table__row">
+                <div class="table__cell">
+                        <div class="table">
+                            <div class="table__body">
+                                <div class="table__row">
+                                    <div class="table__cell" style="width: 48px;">18:46</div>
+                                    <div class="table__cell">
+                                        <a href="https://e-disclosure.ru/portal/company.aspx?id=38018" target="_blank">ООО «Управляющая компания «Восток-Запад»</a>
+                                        <br>
+                                        <a href="https://e-disclosure.ru/portal/event.aspx?EventId=a3o82-C6mJkunh3nGHzPMDw-B-B" style="color: black" target="_blank">Стоимость чистых активов и расчетная стоимость инвестиционного пая</a>
+                                        <span class="graytext">ИНТЕРФАКС</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                </div>         
+            </div>
+            <div class="table__row">
+                <div class="table__cell">
+                        <div class="table">
+                            <div class="table__body">
+                                <div class="table__row">
+                                    <div class="table__cell" style="width: 48px;">18:46</div>
+                                    <div class="table__cell">
+                                        <a href="https://e-disclosure.ru/portal/company.aspx?id=38018" target="_blank">ООО «Управляющая компания «Восток-Запад»</a>
+                                        <br>
+                                        <a href="https://e-disclosure.ru/portal/event.aspx?EventId=f2AId4tJV0-C9LLXIcLi-C0w-B-B" style="color: black" target="_blank">Стоимость чистых активов и расчетная стоимость инвестиционного пая</a>
+                                        <span class="graytext">ИНТЕРФАКС</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                </div>         
+            </div>
+            <div class="table__row">
+                <div class="table__cell">
+                        <div class="table">
+                            <div class="table__body">
+                                <div class="table__row">
+                                    <div class="table__cell" style="width: 48px;">18:44</div>
+                                    <div class="table__cell">
+                                        <a href="https://e-disclosure.ru/portal/company.aspx?id=38213" target="_blank">ООО «РСХБ Управление Активами»</a>
+                                        <br>
+                                        <a href="https://e-disclosure.ru/portal/event.aspx?EventId=y-CDSflh6mkWy2U7wO26IhA-B-B" style="color: black" target="_blank">Стоимость чистых активов и расчетная стоимость инвестиционного пая</a>
+                                        <span class="graytext">ИНТЕРФАКС</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                </div>         
+            </div>
+            <div class="table__row">
+                <div class="table__cell">
+                        <div class="table">
+                            <div class="table__body">
+                                <div class="table__row">
+                                    <div class="table__cell" style="width: 48px;">18:44</div>
+                                    <div class="table__cell">
+                                        <a href="https://e-disclosure.ru/portal/company.aspx?id=38213" target="_blank">ООО «РСХБ Управление Активами»</a>
+                                        <br>
+                                        <a href="https://e-disclosure.ru/portal/event.aspx?EventId=BdppS7t3oU6aIYEsKMb43w-B-B" style="color: black" target="_blank">Стоимость чистых активов и расчетная стоимость инвестиционного пая</a>
+                                        <span class="graytext">ИНТЕРФАКС</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                </div>         
+            </div>
+            <div class="table__row">
+                <div class="table__cell">
+                        <div class="table">
+                            <div class="table__body">
+                                <div class="table__row">
+                                    <div class="table__cell" style="width: 48px;">18:41</div>
+                                    <div class="table__cell">
+                                        <a href="https://e-disclosure.ru/portal/company.aspx?id=39528" target="_blank">ООО «Л-Старт»</a>
+                                        <br>
+                                        <a href="https://e-disclosure.ru/portal/event.aspx?EventId=E-AvFkQ9g1UOna6BjX5Jh8Q-B-B" style="color: black" target="_blank">Неисполнение обязательств эмитента перед владельцами его эмиссионных ценных бумаг</a>
+                                        <span class="graytext">ИНТЕРФАКС</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                </div>         
+            </div>
+            <div class="table__row">
+                <div class="table__cell">
+                        <div class="table">
+                            <div class="table__body">
+                                <div class="table__row">
+                                    <div class="table__cell" style="width: 48px;">18:40</div>
+                                    <div class="table__cell">
+                                        <a href="https://e-disclosure.ru/portal/company.aspx?id=39115" target="_blank">ООО «Медицинский центр «Поликлиника.ру»</a>
+                                        <br>
+                                        <a href="https://e-disclosure.ru/portal/event.aspx?EventId=QHUZWcsx60S47rDR-AkJ5TA-B-B" style="color: black" target="_blank">Решения совета директоров (наблюдательного совета)</a>
+                                        <span class="graytext">ИНТЕРФАКС</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                </div>         
+            </div>
+            <div class="table__row">
+                <div class="table__cell">
+                        <div class="table">
+                            <div class="table__body">
+                                <div class="table__row">
+                                    <div class="table__cell" style="width: 48px;">18:35</div>
+                                    <div class="table__cell">
+                                        <a href="https://e-disclosure.ru/portal/company.aspx?id=33559" target="_blank">АО "Ситиматик"</a>
+                                        <br>
+                                        <a href="https://e-disclosure.ru/portal/event.aspx?EventId=2UntBodfWEWppCCNTBwFLg-B-B" style="color: black" target="_blank">Совершение эмитентом сделки, в совершении которой имеется заинтересованность</a>
+                                        <span class="graytext">ИНТЕРФАКС</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                </div>         
+            </div>
+            <div class="table__row">
+                <div class="table__cell">
+                        <div class="table">
+                            <div class="table__body">
+                                <div class="table__row">
+                                    <div class="table__cell" style="width: 48px;">18:32</div>
+                                    <div class="table__cell">
+                                        <a href="https://e-disclosure.ru/portal/company.aspx?id=33559" target="_blank">АО "Ситиматик"</a>
+                                        <br>
+                                        <a href="https://e-disclosure.ru/portal/event.aspx?EventId=HL0Bu5uDd0OG-CR95NXy2UQ-B-B" style="color: black" target="_blank">Совершение эмитентом сделки, в совершении которой имеется заинтересованность</a>
+                                        <span class="graytext">ИНТЕРФАКС</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                </div>         
+            </div>
+            <div class="table__row">
+                <div class="table__cell">
+                        <div class="table">
+                            <div class="table__body">
+                                <div class="table__row">
+                                    <div class="table__cell" style="width: 48px;">18:32</div>
+                                    <div class="table__cell">
+                                        <a href="https://e-disclosure.ru/portal/company.aspx?id=7220" target="_blank">ПАО "УК "Арсагера"</a>
+                                        <br>
+                                        <a href="https://e-disclosure.ru/portal/event.aspx?EventId=uVH22M12kUq4v1-CEbjcNuQ-B-B" style="color: black" target="_blank">Стоимость чистых активов и расчетная стоимость инвестиционного пая</a>
+                                        <span class="graytext">ИНТЕРФАКС</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                </div>         
+            </div>
+    </div>
+</div>
+<div class="report">
+    <span class="graytext">Опубликовано сообщений сегодня:</span> <span class="bold">0</span>
+	<button id="todayEvents" class="button button_light report__button">Все сообщения</button>
+</div>
+<form id="todayEventsForm" method="post" action="/search/today"></form>
+
+			<div style="text-align: center;">
+				<div id="adfox_168173319747382629" class="banner440"><div id="yandex_rtb_4228538105" class="undefined yandex_rtb_R-A-15856340-1"><div></div></div></div>
+			</div>
+		</div>
+	</div>
+	<div class="disclosure-leaders-and-news start-inside__disclosure-leaders-and-news">
+		<div id="adfox_168173368908276087" class="banner"></div>
+		
+
+
+<div class="left_diagram_title">Лидеры раскрытия за год</div>
+<div class="left_diagram">
+    <div class="left_diagram_wrap">
+        <table class="noBorderTbl" style="width:100%">
+            <tbody><tr>
+                    <td class="left_td1 dash">
+                        <div class="left_col1" style="height: 117px">1877</div>
+                    </td>
+                    <td class="left_td2 dash">
+                        <div class="left_col2" style="height: 107px">2417</div>
+                    </td>
+                    <td class="left_td3 dash">
+                        <div class="left_col3" style="height: 100px">2797</div>
+                    </td>
+                    <td class="left_td4 dash">
+                        <div class="left_col4" style="height: 73px">4264</div>
+                    </td>
+                    <td class="left_td5 ">
+                        <div class="left_col5" style="height: 20px">7182</div>
+                    </td>
+            </tr>
+        </tbody></table>
+    </div>
+    <div class="left_diagram_wrap2">Всего сообщений за период: <strong>135820</strong></div>
+    <div class="list-table">
+        <div class="list-table__body">
+                <div class="list-table__row">
+                    <div class="list-table__cell">
+                        <div class="sp1">1</div>
+                    </div>
+                    <div class="list-table__cell">
+                        <a href="https://e-disclosure.ru/portal/company.aspx?id=1210" target="_blank">
+                            Банк ВТБ (ПАО)
+                        </a>
+                    </div>
+                </div>
+                <div class="list-table__row">
+                    <div class="list-table__cell">
+                        <div class="sp2">2</div>
+                    </div>
+                    <div class="list-table__cell">
+                        <a href="https://e-disclosure.ru/portal/company.aspx?id=1823" target="_blank">
+                            АО  "Сбербанк КИБ"
+                        </a>
+                    </div>
+                </div>
+                <div class="list-table__row">
+                    <div class="list-table__cell">
+                        <div class="sp3">3</div>
+                    </div>
+                    <div class="list-table__cell">
+                        <a href="https://e-disclosure.ru/portal/company.aspx?id=3043" target="_blank">
+                            ПАО Сбербанк
+                        </a>
+                    </div>
+                </div>
+                <div class="list-table__row">
+                    <div class="list-table__cell">
+                        <div class="sp4">4</div>
+                    </div>
+                    <div class="list-table__cell">
+                        <a href="https://e-disclosure.ru/portal/company.aspx?id=1389" target="_blank">
+                            АО "АЛЬФА-БАНК"
+                        </a>
+                    </div>
+                </div>
+                <div class="list-table__row">
+                    <div class="list-table__cell">
+                        <div class="sp5">5</div>
+                    </div>
+                    <div class="list-table__cell">
+                        <a href="https://e-disclosure.ru/portal/company.aspx?id=15609" target="_blank">
+                            ВЭБ.РФ
+                        </a>
+                    </div>
+                </div>
+        </div>
+    </div>
+    <div class="hcenter">
+        <a href="/poisk-po-kompaniyam" class="button button_bold">Поиск по компаниям</a>
+    </div>
+</div>
+
+		<div id="adfox_16817335497966795" class="banner"><div id="AdFox_banner_4163667576"><div style="text-align: center; margin-bottom: 15px;"><a href="http://yandex.ru/adfox/1464683/goLink?ad-session-id=2135761796352333341&amp;adfox-version=1&amp;duid=1796351897451899067&amp;efc=1&amp;esc=0&amp;ifd=1&amp;initial-engine-id=nze&amp;laas_region_id=hp&amp;p1=cxzbu&amp;p2=iibq&amp;sj=MrZE98uBQAGLjB3BilRJlLr0z9PrOdpnhwomolRCBvVmwkD1szh3J5zCYcSx-U1eOV5N1VxAcs_OHP3I2UiPmJ8Hgqn_l_4UHZTOZMTDgq37PWlF5b8P1o5FnVifQlo5rTGdsAOSjyvUfbKe8VWX5a_sm0gi5sjF1o4y5D-V7r_z97VMMIanHvsk5c6xxgelLt4WlLmrritUu-jSq1VRr9EkJJsKoTtV9XjrRMZf6u73PQSUsQP1g5ssuo7ObhihqNjmO2grfh21PzqTsXLsKX7eZKNSIZITE6BR1Z_RA8rN9ZQgPYOwx_lHA69Ymoj-YufxscXkz8aA_rkFmW-C6mlZu6mNqLTPLUu6i9u2cU7WzPdXoNkZ5D9rHZERGnYqUKW9_0LuFUNqcDR-qjx7MgQ_SsRjmXUdvTUz0-_NOiGqUb4agoS5DBNxgpvnVU7L99yAutTWblK9bLkz6mCl50n-j9nmBW5kcw%3D%3D&amp;ybv=0.1307542&amp;ylv=0.1307542&amp;ytt=504675837149189" target="_top"><img src="//avatars.mds.yandex.net/get-adfox-content/2765366/250617_defaults_adfox_1464683_146058_1335146.png/optimize.webp" alt="" style="width: 240px; height: auto; vertical-align: middle; border: 0px;"></a></div></div></div>
+		<div id="adfox_168173355487414744" class="banner"></div>
+		<div id="adfox_16817335580456230" class="banner"></div>
+		<div id="adfox_16817335627049559" class="banner"></div>
+		<div class="news_wrap_left">
+			
+
+
+<div class="news">
+	<div class="small-news-list__title">Новости</div>
+        <div class="time">
+			<span class="date">02.12.2026</span>
+            <span class="graytext"></span>
+        </div>
+        <div class="listitem">
+			<a class="blacklink" href="/vse-novosti/novost/6572">ЦБ РФ введет высший уровень листинга для акций с требованиями к выручке и раскрытию информации</a>
+        </div>
+        <div class="time">
+			<span class="date">02.12.2026</span>
+            <span class="graytext"></span>
+        </div>
+        <div class="listitem">
+			<a class="blacklink" href="/vse-novosti/novost/6571">SPO "Аэрофлота" и "Совкомфлота" запланированы на 2027 год - Силуанов</a>
+        </div>
+        <div class="time">
+			<span class="date">01.12.2026</span>
+            <span class="graytext"></span>
+        </div>
+        <div class="listitem">
+			<a class="blacklink" href="/vse-novosti/novost/6570">Путин анонсировал рассмотрение отраслевых планов по выводу компаний на фондовый рынок в начале 2027г</a>
+        </div>
+        <div class="time">
+			<span class="date">01.12.2026</span>
+            <span class="graytext"></span>
+        </div>
+        <div class="listitem">
+			<a class="blacklink" href="/vse-novosti/novost/6569">Путин: предсказуемая дивполитика, заинтересованность менеджмента в капитализации - "опорные точки" доверия к рынку</a>
+        </div>
+        <div class="time">
+			<span class="date">01.12.2026</span>
+            <span class="graytext"></span>
+        </div>
+        <div class="listitem">
+			<a class="blacklink" href="/vse-novosti/novost/6568">Фондовый рынок РФ имеет потенциал двух-трехкратного роста, драйвером IPO "новой волны" может стать государство - Набиуллина</a>
+        </div>
+</div>
+
+			<a href="/vse-novosti" class="button button_light disclosure-leaders-and-news__button">Все новости</a>
+		</div>
+		<div id="adfox_168173339162535429" class="banner"></div>
+		<div id="adfox_16817334488426182" class="banner"><div id="AdFox_banner_1726692091"><div style="text-align: center; margin-bottom: 15px;"><a href="http://yandex.ru/adfox/1464683/goLink?ad-session-id=2135761796352333341&amp;adfox-version=1&amp;duid=1796351897451899067&amp;efc=1&amp;esc=0&amp;ifd=1&amp;initial-engine-id=pps&amp;laas_region_id=hp&amp;p1=cxzcb&amp;p2=iibv&amp;rsya-block-id=R-A-15856340-4&amp;sj=qGFPNXE609WVRTIYBCVW-DM64ckFr5d0wgWZ2ud0hHvT48dewDXEQwdrdZrr2pEqMIr81DWRSuGiF4_VCDS6drw9fb9UdkAsKLfw5DvIDYqzeEghOpyjv3zyvAbLb3v1nxl2s07Y8CojHQdsx3d0cXIXTirJXUzpWDjshpHzxAS4wX_za2sR2F9yWM6J-E6cat6T7jVec2ihmXm-hrbeOJpfAaDPbGsKErv7vEeyd_INzdD0CTnie4Tj5GaBZVy9o_hYfer5QFENeqTDYvfLjNFYZNGx8NiPIdKl16f_yIzfvH8A2BlTA7b9MqFcGmxOpm4Z6Ds2CEoO2-990P870p0tIFReGzI5Kbq1JhAywCg6_6UGWRyDfReChMwUnI1exJsmgUu98QXpBqS_brOUIIikxQpk2VZbeOPVYdaYWlY0mEAGo0QJzsGA76Ru3F6dYxFc4EU7eJ0cZQRShI2W0-9IlWOl-4o0PA%3D%3D&amp;ybv=0.1307542&amp;ylv=0.1307542&amp;ytt=504675837149189" target="_top"><img src="//avatars.mds.yandex.net/get-adfox-content/2765366/250617_defaults_adfox_1464683_146063_1335153.gif/optimize.webp?webp=false" alt="" style="width: 240px; height: auto; vertical-align: middle; border: 0px;"></a></div></div></div>
+		<div id="adfox_168173347439071100" class="banner"></div>
+		<div id="adfox_16817334943686383" class="banner"></div>
+	</div>
+	<div class="start-inside__anons-and-tech anons-and-tech">
+		<div id="adfox_168173373305942583" class="banner"></div>
+		
+
+
+<div class="title_dark">Новое в крупнейших компаниях</div>
+<table class="list_wrap noBorderTbl">
+    <thead>
+        <tr>
+            <th>&nbsp;&nbsp;&nbsp;&nbsp;компания</th>
+            <th>дата</th>
+            <th>
+                <img src="/images/new.jpg" alt="new">
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+            <tr>
+                <td>
+                    <a href="https://e-disclosure.ru/portal/company.aspx?id=1411" target="_blank">ПАО "Южный Кузбасс"</a>
+                </td>
+                <td>03.12.26</td>
+                <td>
+                        <a href="https://e-disclosure.ru/portal/event.aspx?eventid=2zwXxfu4zkO4YvC1spr0cw-B-B" target="_blank">
+                            <img src="/images/doc.jpg" title="Сообщение">
+                        </a>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <a href="https://e-disclosure.ru/portal/company.aspx?id=1210" target="_blank">Банк ВТБ (ПАО)</a>
+                </td>
+                <td>03.12.26</td>
+                <td>
+                        <a href="https://e-disclosure.ru/portal/event.aspx?eventid=DvCAcU8mAEyEBXWruBSE4w-B-B" target="_blank">
+                            <img src="/images/doc.jpg" title="Сообщение">
+                        </a>
+                        <a href="https://e-disclosure.ru/portal/FileLoad.ashx?Fileid=1951854">
+                            <img src="/images/graph.jpg" title="Документ">
+                        </a>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <a href="https://e-disclosure.ru/portal/company.aspx?id=11678" target="_blank">АО "СОЛИД Менеджмент"</a>
+                </td>
+                <td>03.12.26</td>
+                <td>
+                        <a href="https://e-disclosure.ru/portal/event.aspx?eventid=6aVXTaGb6EyeMnU2Co-CJSw-B-B" target="_blank">
+                            <img src="/images/doc.jpg" title="Сообщение">
+                        </a>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <a href="https://e-disclosure.ru/portal/company.aspx?id=33559" target="_blank">АО "Ситиматик"</a>
+                </td>
+                <td>03.12.26</td>
+                <td>
+                        <a href="https://e-disclosure.ru/portal/event.aspx?eventid=2UntBodfWEWppCCNTBwFLg-B-B" target="_blank">
+                            <img src="/images/doc.jpg" title="Сообщение">
+                        </a>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <a href="https://e-disclosure.ru/portal/company.aspx?id=7220" target="_blank">ПАО "УК "Арсагера"</a>
+                </td>
+                <td>03.12.26</td>
+                <td>
+                        <a href="https://e-disclosure.ru/portal/event.aspx?eventid=uVH22M12kUq4v1-CEbjcNuQ-B-B" target="_blank">
+                            <img src="/images/doc.jpg" title="Сообщение">
+                        </a>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <a href="https://e-disclosure.ru/portal/company.aspx?id=9480" target="_blank">ПАО "Т Плюс"</a>
+                </td>
+                <td>03.12.26</td>
+                <td>
+                        <a href="https://e-disclosure.ru/portal/event.aspx?eventid=ZqGS4tHD3kqV4CpwrUBaYw-B-B" target="_blank">
+                            <img src="/images/doc.jpg" title="Сообщение">
+                        </a>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <a href="https://e-disclosure.ru/portal/company.aspx?id=1389" target="_blank">АО "АЛЬФА-БАНК"</a>
+                </td>
+                <td>03.12.26</td>
+                <td>
+                        <a href="https://e-disclosure.ru/portal/event.aspx?eventid=8IZf0dHT3kCZDGFUNCbwkA-B-B" target="_blank">
+                            <img src="/images/doc.jpg" title="Сообщение">
+                        </a>
+                        <a href="https://e-disclosure.ru/portal/FileLoad.ashx?Fileid=1951864">
+                            <img src="/images/graph.jpg" title="Документ">
+                        </a>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <a href="https://e-disclosure.ru/portal/company.aspx?id=4543" target="_blank">ОАО "РЖД"</a>
+                </td>
+                <td>03.12.26</td>
+                <td>
+                        <a href="https://e-disclosure.ru/portal/event.aspx?eventid=0oOEdnPpLkikAGr7FEb2Sw-B-B" target="_blank">
+                            <img src="/images/doc.jpg" title="Сообщение">
+                        </a>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <a href="https://e-disclosure.ru/portal/company.aspx?id=2798" target="_blank">Банк ГПБ (АО)</a>
+                </td>
+                <td>03.12.26</td>
+                <td>
+                        <a href="https://e-disclosure.ru/portal/event.aspx?eventid=4Ee4P5jMEE68zzLmbe0ILQ-B-B" target="_blank">
+                            <img src="/images/doc.jpg" title="Сообщение">
+                        </a>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <a href="https://e-disclosure.ru/portal/company.aspx?id=7671" target="_blank">ПАО "Магнит"</a>
+                </td>
+                <td>03.12.26</td>
+                <td>
+                        <a href="https://e-disclosure.ru/portal/event.aspx?eventid=vy2xgPsmhkGQX-A-Cj00LfCw-B-B" target="_blank">
+                            <img src="/images/doc.jpg" title="Сообщение">
+                        </a>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <a href="https://e-disclosure.ru/portal/company.aspx?id=28433" target="_blank">АО ВИМ Инвестиции</a>
+                </td>
+                <td>03.12.26</td>
+                <td>
+                        <a href="https://e-disclosure.ru/portal/event.aspx?eventid=llhbgflBZEuIAa3ZLWb8SA-B-B" target="_blank">
+                            <img src="/images/doc.jpg" title="Сообщение">
+                        </a>
+                        <a href="https://e-disclosure.ru/portal/FileLoad.ashx?Fileid=1951896">
+                            <img src="/images/graph.jpg" title="Документ">
+                        </a>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <a href="https://e-disclosure.ru/portal/company.aspx?id=1651" target="_blank">АКБ "Держава" ПАО</a>
+                </td>
+                <td>03.12.26</td>
+                <td>
+                        <a href="https://e-disclosure.ru/portal/event.aspx?eventid=XVSZ89ROy0CycBbKeBdv8A-B-B" target="_blank">
+                            <img src="/images/doc.jpg" title="Сообщение">
+                        </a>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <a href="https://e-disclosure.ru/portal/company.aspx?id=4951" target="_blank">ОАО "МЖК "Краснодарский"</a>
+                </td>
+                <td>03.12.26</td>
+                <td>
+                        <a href="https://e-disclosure.ru/portal/event.aspx?eventid=1ZT1R6cEu0irU-Cj000wutg-B-B" target="_blank">
+                            <img src="/images/doc.jpg" title="Сообщение">
+                        </a>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <a href="https://e-disclosure.ru/portal/company.aspx?id=347" target="_blank">ПАО "Газпром нефть"</a>
+                </td>
+                <td>03.12.26</td>
+                <td>
+                        <a href="https://e-disclosure.ru/portal/event.aspx?eventid=8JZgZ3VRqUuI1J64sz0oPg-B-B" target="_blank">
+                            <img src="/images/doc.jpg" title="Сообщение">
+                        </a>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <a href="https://e-disclosure.ru/portal/company.aspx?id=3043" target="_blank">ПАО Сбербанк</a>
+                </td>
+                <td>03.12.26</td>
+                <td>
+                        <a href="https://e-disclosure.ru/portal/event.aspx?eventid=7lvCBkWj20uKOQN1yZ6wTg-B-B" target="_blank">
+                            <img src="/images/doc.jpg" title="Сообщение">
+                        </a>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <a href="https://e-disclosure.ru/portal/company.aspx?id=9052" target="_blank">ООО "УК "ДОХОДЪ"</a>
+                </td>
+                <td>03.12.26</td>
+                <td>
+                        <a href="https://e-disclosure.ru/portal/event.aspx?eventid=BiirEVJTAE6h-Cl5wXJc44Q-B-B" target="_blank">
+                            <img src="/images/doc.jpg" title="Сообщение">
+                        </a>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <a href="https://e-disclosure.ru/portal/company.aspx?id=3196" target="_blank">АО "Банк ДОМ.РФ"</a>
+                </td>
+                <td>03.12.26</td>
+                <td>
+                        <a href="https://e-disclosure.ru/portal/event.aspx?eventid=k0tGiEefm0aJEI1IE6dShQ-B-B" target="_blank">
+                            <img src="/images/doc.jpg" title="Сообщение">
+                        </a>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <a href="https://e-disclosure.ru/portal/company.aspx?id=31532" target="_blank">АО "ГТЛК"</a>
+                </td>
+                <td>03.12.26</td>
+                <td>
+                        <a href="https://e-disclosure.ru/portal/event.aspx?eventid=MozLfZ8n0EqrqRHqTG0OBA-B-B" target="_blank">
+                            <img src="/images/doc.jpg" title="Сообщение">
+                        </a>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <a href="https://e-disclosure.ru/portal/company.aspx?id=4834" target="_blank">ПАО "Группа ЛСР"</a>
+                </td>
+                <td>03.12.26</td>
+                <td>
+                        <a href="https://e-disclosure.ru/portal/event.aspx?eventid=BbEkhD6jYU2tVxaSpSVIMg-B-B" target="_blank">
+                            <img src="/images/doc.jpg" title="Сообщение">
+                        </a>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <a href="https://e-disclosure.ru/portal/company.aspx?id=7416" target="_blank">ПАО "ЕГП"</a>
+                </td>
+                <td>03.12.26</td>
+                <td>
+                        <a href="https://e-disclosure.ru/portal/event.aspx?eventid=x6vvFXbM6ka541qPLX3bMA-B-B" target="_blank">
+                            <img src="/images/doc.jpg" title="Сообщение">
+                        </a>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <a href="https://e-disclosure.ru/portal/company.aspx?id=20639" target="_blank">ПАО "Наука-Связь"</a>
+                </td>
+                <td>03.12.26</td>
+                <td>
+                        <a href="https://e-disclosure.ru/portal/FileLoad.ashx?Fileid=1951880">
+                            <img src="/images/graph.jpg" title="Документ">
+                        </a>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <a href="https://e-disclosure.ru/portal/company.aspx?id=1823" target="_blank">АО  "Сбербанк КИБ"</a>
+                </td>
+                <td>03.12.26</td>
+                <td>
+                        <a href="https://e-disclosure.ru/portal/event.aspx?eventid=Kjw2LjhpvkGszRUORGCTvw-B-B" target="_blank">
+                            <img src="/images/doc.jpg" title="Сообщение">
+                        </a>
+                        <a href="https://e-disclosure.ru/portal/FileLoad.ashx?Fileid=1951879">
+                            <img src="/images/graph.jpg" title="Документ">
+                        </a>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <a href="https://e-disclosure.ru/portal/company.aspx?id=14943" target="_blank">НАО ПКО "ПКБ"</a>
+                </td>
+                <td>03.12.26</td>
+                <td>
+                        <a href="https://e-disclosure.ru/portal/event.aspx?eventid=0ML5qOYjfUaiI58WY5a6iw-B-B" target="_blank">
+                            <img src="/images/doc.jpg" title="Сообщение">
+                        </a>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <a href="https://e-disclosure.ru/portal/company.aspx?id=15609" target="_blank">ВЭБ.РФ</a>
+                </td>
+                <td>03.12.26</td>
+                <td>
+                        <a href="https://e-disclosure.ru/portal/event.aspx?eventid=SPB4uoSAaUWMIuU45aMPZQ-B-B" target="_blank">
+                            <img src="/images/doc.jpg" title="Сообщение">
+                        </a>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <a href="https://e-disclosure.ru/portal/company.aspx?id=29698" target="_blank">ООО «ВЕЛЕС ТРАСТ»</a>
+                </td>
+                <td>03.12.26</td>
+                <td>
+                        <a href="https://e-disclosure.ru/portal/event.aspx?eventid=4Y3BsZFwMEytd6Y3PIwviw-B-B" target="_blank">
+                            <img src="/images/doc.jpg" title="Сообщение">
+                        </a>
+                </td>
+            </tr>
+    </tbody>
+</table>
+
+		<div id="adfox_168173386396589028" class="banner"></div>
+		<div id="adfox_16817338660869469" class="banner"><div id="yandex_rtb_779591431" class="undefined yandex_rtb_R-A-15856340-3"><div></div></div></div>
+		<div id="adfox_168173386897027439" class="banner"></div>
+		<div id="adfox_168173387120063137" class="banner"><div id="yandex_rtb_2291880177" class="undefined yandex_rtb_R-A-15856340-8"><div></div></div></div>
+		
+
+
+
+
+		<div class="news_wrap_left">			
+			
+
+
+<div class="news">
+	<div class="small-news-list__title">Техническая информация</div>
+        <div class="time">
+			<span class="date">26.11.2026</span>
+            <span class="graytext"></span>
+        </div>
+        <div class="listitem">
+			<a class="blacklink" href="/TechInfo/Index/138">Технические работы 26 ноября 2026 года</a>
+        </div>
+        <div class="time">
+			<span class="date">09.11.2026</span>
+            <span class="graytext"></span>
+        </div>
+        <div class="listitem">
+			<a class="blacklink" href="/TechInfo/Index/137">Технические работы 10 ноября 2026 года</a>
+        </div>
+        <div class="time">
+			<span class="date">26.10.2026</span>
+            <span class="graytext"></span>
+        </div>
+        <div class="listitem">
+			<a class="blacklink" href="/TechInfo/Index/136">Технические работы 27 октября 2026 года</a>
+        </div>
+        <div class="time">
+			<span class="date">23.09.2026</span>
+            <span class="graytext"></span>
+        </div>
+        <div class="listitem">
+			<a class="blacklink" href="/TechInfo/Index/135">Технические работы 24 сентября 2026 года</a>
+        </div>
+        <div class="time">
+			<span class="date">24.08.2026</span>
+            <span class="graytext"></span>
+        </div>
+        <div class="listitem">
+			<a class="blacklink" href="/TechInfo/Index/134">Технические работы 27 августа 2026 года</a>
+        </div>
+</div>
+
+            <a href="/TechInfo" class="button button_light anons-and-tech__button">Все сообщения</a>
+		</div>
+	</div>
+</div>
+
+
+		</div>
+		<footer class="site-footer">
+			<div class="site-footer__social" style="top: 3px;">
+				<a href="https://t.me/edisclosure" target="_blank" title="telegram">
+					<img src="/images/telegram_icon.png" width="30" height="30">
+				</a>
+			</div>
+			<div class="site-footer__menu">
+				<ul class="menulist">
+					<li><a class="dash" href="/poisk-po-kompaniyam">поиск по компаниям</a> </li>
+					<li><a class="dash" href="/poisk-po-soobshheniyam">поиск по сообщениям</a> </li>
+					<li><a class="dash" href="/servisy-dlya-kompanij">сервисы для компаний</a> </li>
+					<li><a class="dash" href="/vse-o-raskrytii">всё о раскрытии</a> </li>
+					<li><a href="/o-proekte">о проекте</a> </li>
+				</ul>
+			</div>
+			<div style="display: flex; margin: 5px auto 0; width: 96%; padding-bottom: 10px;">
+				<div style="font-size: 12px; font-weight: bold; line-height: 17px; padding: 0 8% 0 0">
+					<div style="border: 1px solid lightgrey; white-space: nowrap; padding: 6px 10px;">
+						Служба раскрытия информации<br>
+						Интерфакс-ЦРКИ:<br>
+						+7 (495) 787-52-13<br>
+						+7 (800) 200-48-18<br>
+						<a href="mailto:dc1@e-disclosure.ru">dc1@e-disclosure.ru</a><br>
+						Время работы: пн-пт 08:00-20:00 (мск)<br>
+					</div>
+				</div>
+				<div>
+					<div style="font-size: 11px; height: 24px;">
+						<span class="dash" style="margin-right: 17px; padding-right: 20px;">© 2026 Интерфакс-ЦРКИ. Все права защищены</span>
+						<span class="dash" style="margin-right: 17px; padding-right: 20px;">
+							<a href="/usloviya-ispol'zovaniya-informacii">Условия использования информации</a>
+						</span>
+						<span style="margin-right: 17px; padding-right: 20px;">
+							<a href="/politika-obrabotki-personalnyh-dannyh">Политика обработки персональных данных</a>
+						</span>
+					</div>
+					<div style="font-size: 9px; line-height: 13px;">
+						Сетевое издание «Центр раскрытия корпоративной информации».
+						Свидетельство о регистрации СМИ ЭЛ № ФС77-64320 выдано Федеральной службой по надзору в сфере связи,
+                        информационных технологий и массовых коммуникаций (Роскомнадзор) 25 декабря 2015 года. Учредитель ООО «Инфоком». Главный редактор Горбатова С.В.<br>
+						<span style="font-size: 11px;">12+</span>
+					</div>
+					<div>
+						<br>
+						<!-- Top100 (Kraken) Widget -->
+						<span id="top100_widget" style="padding: 0; margin: 0;"><a href="https://top100.rambler.ru/navi?query=2928424" target="_blank"><img src="https://kraken.rambler.ru/counter-static/images/top100_0062b1.gif" title="Rambler's Top100" alt="Rambler's Top100" width="88" height="31" border="0"></a></span>
+						<!-- END Top100 (Kraken) Widget -->
+						<!-- Rating@Mail.ru logo -->
+						<a style="text-decoration: none;" href="http://top.mail.ru/jump?from=650834">
+							<img src="//top-fwz1.mail.ru/counter?id=650834;t=501;l=1" style="border: 0;" height="31" width="88" alt="Рейтинг@Mail.ru">
+						</a>
+						<!-- //Rating@Mail.ru logo -->
+						<!-- Yandex.Metrika informer -->
+						<a href="https://metrika.yandex.ru/stat/?id=53780800&amp;from=informer" target="_blank" rel="nofollow" style="text-decoration: none;">
+							<img src="https://informer.yandex.ru/informer/53780800/3_0_FFFFFFFF_FFFFFFFF_0_pageviews" style="width: 88px; height: 31px; border: 0;" alt="Яндекс.Метрика" title="Яндекс.Метрика: данные за сегодня (просмотры, визиты и уникальные посетители)" class="ym-advanced-informer" data-cid="53780800" data-lang="ru">
+						</a>
+						<!-- /Yandex.Metrika informer -->
+					</div>
+				</div>
+			</div>
+		</footer>
+	</div>
+	<input name="__RequestVerificationToken" type="hidden" value="CfDJ8Ab8hB9k6-lJmuxXttFJ949ThHUtHKzpOv5YUvTkY_uM_gCl0XmMNvfpJK7UXeqf8EA2qEbiYpCcjxL1iUzHCtObKY03_XVDsh7r01GNXWWQoCTHpJ1Yix1_k76gRHwDDfeOv5dSzN7JQ0KJ9uWtyZU">
+	<div id="CookieWarningPopup" style="display: block;">
+	На этом сайте используются файлы cookie. Оставаясь на www.e-disclosure.ru, Вы соглашаетесь с <a href="https://e-disclosure.ru/politika-obrabotki-personalnyh-dannyh" target="_blank">Политикой обработки персональных данных</a>.
+	<button type="button" id="AcceptCookieBtn" class="button2" style="margin-left: 5px;">ОК</button>
+</div>
+    <div id="modalLayout"></div>
+	
+			<script>
+				window.yaContextCb.push(() => {
+					Ya.adfoxCode.create({
+						ownerId: 1464683,
+						containerId: "adfox_168173331060091344",
+						params: { p1: 'cxzce', p2: 'iiby' }
+					});
+				});
+			</script>
+			<script>
+				window.yaContextCb.push(() => {
+					Ya.adfoxCode.create({
+						ownerId: 1464683,
+						containerId: "adfox_168173319747382629",
+						params: { p1: 'cxzcf', p2: 'iibz' }
+					});
+				});
+			</script>
+			<script>
+				window.yaContextCb.push(() => {
+					Ya.adfoxCode.create({
+						ownerId: 1464683,
+						containerId: "adfox_168173368908276087",
+						params: { p1: 'cxzbt', p2: 'iibo' }
+					});
+				});
+			</script>
+			<script>
+				window.yaContextCb.push(() => {
+					Ya.adfoxCode.create({
+						ownerId: 1464683,
+						containerId: "adfox_16817335497966795",
+						params: { p1: 'cxzbu', p2: 'iibq' }
+					});
+				});
+			</script>
+			<script>
+				window.yaContextCb.push(() => {
+					Ya.adfoxCode.create({
+						ownerId: 1464683,
+						containerId: "adfox_168173355487414744",
+						params: { p1: 'cxzbw', p2: 'iibr' }
+					});
+				});
+			</script>
+			<script>
+				window.yaContextCb.push(() => {
+					Ya.adfoxCode.create({
+						ownerId: 1464683,
+						containerId: "adfox_16817335580456230",
+						params: { p1: 'cxzbx', p2: 'iibs' }
+					});
+				});
+			</script>
+			<script>
+				window.yaContextCb.push(() => {
+					Ya.adfoxCode.create({
+						ownerId: 1464683,
+						containerId: "adfox_16817335627049559",
+						params: { p1: 'cxzby', p2: 'iibt' }
+					});
+				});
+			</script>
+			<script>
+				window.yaContextCb.push(() => {
+					Ya.adfoxCode.create({
+						ownerId: 1464683,
+						containerId: "adfox_168173339162535429",
+						params: { p1: 'cxzca', p2: 'iibu' }
+					});
+				});
+			</script>
+			<script>
+				window.yaContextCb.push(() => {
+					Ya.adfoxCode.create({
+						ownerId: 1464683,
+						containerId: "adfox_16817334488426182",
+						params: { p1: 'cxzcb', p2: 'iibv' }
+					});
+				});
+			</script>
+			<script>
+				window.yaContextCb.push(() => {
+					Ya.adfoxCode.create({
+						ownerId: 1464683,
+						containerId: "adfox_168173347439071100",
+						params: { p1: 'cxzcc', p2: 'iibw' }
+					});
+				});
+			</script>
+			<script>
+				window.yaContextCb.push(() => {
+					Ya.adfoxCode.create({
+						ownerId: 1464683,
+						containerId: "adfox_16817334943686383",
+						params: { p1: 'cxzcd', p2: 'iibx' }
+					});
+				});
+			</script>
+			<script>
+				window.yaContextCb.push(() => {
+					Ya.adfoxCode.create({
+						ownerId: 1464683,
+						containerId: "adfox_168173373305942583",
+						params: { p1: 'cxzbm', p2: 'iibj' }
+					});
+				});
+			</script>
+			<script>
+				window.yaContextCb.push(() => {
+					Ya.adfoxCode.create({
+						ownerId: 1464683,
+						containerId: "adfox_168173386396589028",
+						params: { p1: 'cxzbn', p2: 'iibk' }
+					});
+				});
+			</script>
+			<script>
+				window.yaContextCb.push(() => {
+					Ya.adfoxCode.create({
+						ownerId: 1464683,
+						containerId: "adfox_16817338660869469",
+						params: { p1: 'cxzbo', p2: 'iibl' }
+					});
+				});
+			</script>
+			<script>
+				window.yaContextCb.push(() => {
+					Ya.adfoxCode.create({
+						ownerId: 1464683,
+						containerId: "adfox_168173386897027439",
+						params: { p1: 'cxzbr', p2: 'iibm' }
+					});
+				});
+			</script>
+			<script>
+				window.yaContextCb.push(() => {
+					Ya.adfoxCode.create({
+						ownerId: 1464683,
+						containerId: "adfox_168173387120063137",
+						params: { p1: 'cxzbs', p2: 'iibn' }
+					});
+				});
+			</script>
+		<script>
+			window.yaContextCb.push(() => {
+				Ya.Context.AdvManager.render({
+					"blockId": "R-A-15856340-7",
+					"type": "floorAd",
+					"platform": "desktop"
+				})
+			});
+		</script>
+
+	<!-- Top100 (Kraken) Counter -->
+	<script>
+		(function (w, d, c) {
+			(w[c] = w[c] || []).push(function () {
+				var options = {
+					project: 2928424,
+					element: 'top100_widget',
+				};
+				try {
+					w.top100Counter = new top100(options);
+				} catch (e) {
+				}
+			});
+			var n = d.getElementsByTagName("script")[0],
+				s = d.createElement("script"),
+				f = function () { n.parentNode.insertBefore(s, n); };
+			s.type = "text/javascript";
+			s.async = true;
+			s.src =
+				(d.location.protocol == "https:" ? "https:" : "http:") +
+				"//st.top100.ru/top100/top100.js";
+
+			if (w.opera == "[object Opera]") {
+				d.addEventListener("DOMContentLoaded", f, false);
+			} else { f(); }
+		})(window, document, "_top100q");
+	</script>
+    <!-- END Top100 (Kraken) Counter -->
+
+<div class="csr-uniq1"><div id="fa38cc9e2f" class="csr-uniq2 csr-uniq5 csr-uniq10 csr-uniq12" data-f9de9ade06=""><div class="v87b46d02 q64a3399c abb333293 j84e60a20 d9557bef7 y3b1969a"><div class="x4caad9a0 u93cac1d5 hedc3bf63" style="--button-right: 8px; --button-left: auto; --button-top: -24.5px; --button-bottom: auto;"><div class="h14d672f9"><svg width="60" height="24" viewBox="0 0 60 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10.4851 6.05971C11.3754 2.49838 14.5753 0 18.2462 0H41.7538C45.4247 0 48.6246 2.49838 49.5149 6.05971L53.2425 20.9701C53.6877 22.7508 55.2876 24 57.1231 24H60H0H2.87689C4.71237 24 6.3123 22.7508 6.75746 20.9701L10.4851 6.05971Z" fill="#D1D6E0"></path><path d="M24.7929 6.79289C24.4024 7.18342 24.4024 7.81658 24.7929 8.20711L28.5858 12L24.7929 15.7929C24.4024 16.1834 24.4024 16.8166 24.7929 17.2071C25.1834 17.5976 25.8166 17.5976 26.2071 17.2071L30 13.4142L33.7929 17.2071C34.1834 17.5976 34.8166 17.5976 35.2071 17.2071C35.5976 16.8166 35.5976 16.1834 35.2071 15.7929L31.4142 12L35.2071 8.20711C35.5976 7.81658 35.5976 7.18342 35.2071 6.79289C34.8166 6.40237 34.1834 6.40237 33.7929 6.79289L30 10.5858L26.2071 6.79289C25.8166 6.40237 25.1834 6.40237 24.7929 6.79289Z" fill="#575C66"></path></svg></div><div class="ba642e0c8"></div></div><div id="cca3572b" class="re9c37dc2"><div></div></div></div><div data-r-a-15856340-7-floorad="" class="csr-uniq9"></div></div></div><style id="47b4305d24">.csr-uniq1{position: fixed; left: 0px; right: unset; bottom: 0px; z-index: 2147483643; line-height: initial; pointer-events: none; align-items: flex-end; display: flex; margin: 0 auto; height: 99px; width: 100vw;}.csr-uniq2{transition: transform 300ms ease-in; transform: translateY(129px); width: calc(100vw - 2px); height: 98px; padding: 4px 0; margin: 0 auto; display: flex; justify-content: center;}.csr-uniq5{transition: transform 300ms ease-in; transform: translateY(129px);}.csr-uniq9{position: absolute; display: none; visibility: hidden; width: 0; height: 0;}.csr-uniq10{transition: transform 300ms ease-in; transform: translateY(129px);}.csr-uniq12{transition: transform 300ms ease-in; transform: translateY(0);}</style><script type="text/javascript" async="" src="https://privacy-cs.mail.ru/static/sync-loader.js"></script><script type="text/javascript" async="" src="https://top-fwz1.mail.ru/js/dyn-goal-config.js?ids=650834"></script><div class="alert-service alert-service_hidden">
+    <div class="alert-service__wnd">
+        <div class="alert-service__cont-wrap">
+            <div class="alert-service__message"></div>
+        </div>
+        <div class="alert-service__buttons"></div>
+    </div>
+</div></body></html>
