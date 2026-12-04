@@ -1,0 +1,12 @@
+# Cache & downloads
+data/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*~
+
+# OS
+.DS_Store
+Thumbs.db
