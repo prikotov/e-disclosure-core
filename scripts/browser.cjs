@@ -1,4 +1,7 @@
-// Чтение e-disclosure.ru через Chrome, открытый session.php --login (CDP, remote-debugging-port).
+// Чтение e-disclosure.ru через Chrome по CDP. Основной режим — настоящий Chrome пользователя
+// с включённой отладкой (chrome://inspect/#remote-debugging; адрес — в файле DevToolsActivePort
+// профиля): антибот доверяет обычному профилю, проверки нет, рабочая вкладка фоновая — фокус
+// не забирается. Запасной режим — отдельное окно Chrome с --remote-debugging-port (session.php --login).
 //
 // Антибот сайта требует прохождения проверки («разверните картинку») при каждом запуске
 // браузера; cookies сессии вне браузера не работают (curl получает challenge), а запросы
@@ -10,7 +13,8 @@
 // Если появляется проверка — вкладка выводится на передний план, скрипт ждёт, пока человек
 // пройдёт её (--wait, секунды).
 //
-//   node browser.cjs --port 9335 --url <url> --out <file> [--form k=v ...] [--wait 120]
+//   node browser.cjs --ws ws://127.0.0.1:9222/devtools/browser/<id> --url <url> --out <file> [--form k=v ...] [--wait 120]
+//   node browser.cjs --port 9335 --url <url> --out <file>            # запасной режим: отдельное окно
 //   node browser.cjs --port 9335 --url <api-url> --out <file> --api [--form k=v ...]
 //   node browser.cjs --port 9335 --url <file-url> --out <file> --download
 //   node browser.cjs --port 9335 --shrink              # уменьшить окно навыка (не сворачивать)
@@ -24,6 +28,7 @@ const { chromium } = require('playwright');
 const argv = process.argv.slice(2);
 const opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 && argv[i + 1] !== undefined && !argv[i + 1].startsWith('--') ? argv[i + 1] : d; };
 const port = opt('port', '9335');
+const ws = opt('ws', '');
 const url = opt('url');
 const out = opt('out');
 const waitSec = Number(opt('wait', 120));
@@ -53,10 +58,11 @@ const emit = (r, code) => { console.log(JSON.stringify(r)); process.exit(code); 
 (async () => {
   let browser;
   try {
-    browser = await chromium.connectOverCDP('http://127.0.0.1:' + port, { timeout: 8000 });
+    browser = ws ? await chromium.connectOverCDP(ws, { timeout: 45000 }) : await chromium.connectOverCDP('http://127.0.0.1:' + port, { timeout: 8000 });
   } catch (e) {
-    emit({ ok: false, state: 'no-browser', error: 'Chrome с портом ' + port + ' не отвечает' }, 1);
+    emit({ ok: false, state: 'no-browser', error: ws ? 'Chrome не отвечает на отладку (включи chrome://inspect/#remote-debugging и разреши подключение)' : 'Chrome с портом ' + port + ' не отвечает' }, 1);
   }
+  const realChrome = Boolean(ws);
   const cdp = await browser.newBrowserCDPSession();
   const ctx = browser.contexts()[0] || (await browser.newContext());
 
@@ -88,10 +94,13 @@ const emit = (r, code) => { console.log(JSON.stringify(r)); process.exit(code); 
     }
   }
   if (!page) {
-    // новой вкладки в фоне не бывает: скрытая вкладка не проходит JS-challenge; открываем видимое окно (один раз)
-    const created = await cdp.send('Target.createTarget', { url: WORKER_URL, newWindow: true, width: 900, height: 700 });
+    // настоящий Chrome: фоновая вкладка проходит без проверки (профиль доверенный);
+    // отдельное окно: видимое окно (скрытая вкладка не проходит JS-challenge)
+    const created = realChrome
+      ? await cdp.send('Target.createTarget', { url: WORKER_URL, background: true })
+      : await cdp.send('Target.createTarget', { url: WORKER_URL, newWindow: true, width: 900, height: 700 });
     workerId = created.targetId;
-    console.error('Рабочая вкладка создана заново (окно было закрыто).');
+    console.error('Рабочая вкладка создана заново.');
     for (let i = 0; i < 50 && !page; i++) { await sleep(100); page = findByUrl(); }
     if (!page) { await browser.close().catch(() => {}); emit({ ok: false, state: 'no-worker', error: 'не удалось создать рабочую вкладку', worker_target_id: workerId }, 1); }
     for (let i = 0; i < 40; i++) { const h = await page.content().catch(() => ''); if (!isStub(h) && h.length > 1500) break; await sleep(250); }

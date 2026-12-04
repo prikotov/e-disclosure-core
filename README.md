@@ -22,8 +22,8 @@
 ## Зависимости
 
 - PHP 8.1+ (ext-curl, ext-mbstring, ext-posix), без composer.
-- google-chrome (или chromium), node и модуль `playwright` — для `session.php` (окно браузера) и чтения через него. Модуль ищется в `node_modules` проекта, затем в `~/.npm/_npx/*/node_modules`; задать явно — `E_DISCLOSURE_CORE_PLAYWRIGHT_MODULES`.
-- Рабочий стол пользователя (`$DISPLAY`): окно Chrome открывается на экране, проверку антибота проходит человек.
+- Chrome пользователя (≥ 144) с включённой отладкой `chrome://inspect/#remote-debugging`, node и модуль `playwright`. Модуль ищется в `node_modules` проекта, затем в `~/.npm/_npx/*/node_modules`; задать явно — `E_DISCLOSURE_CORE_PLAYWRIGHT_MODULES`.
+- Запасной режим: google-chrome/chromium и рабочий стол (`$DISPLAY`) — отдельное окно, проверку антибота проходит человек.
 - Другие навыки не обязательны. Тикер → название эмитента дают `tinvest-core`/`moex-iss-core`.
 
 ## Установка
@@ -52,7 +52,8 @@ ln -s /path/to/e-disclosure-core /path/to/project/.agents/skills/e-disclosure-co
 ## Использование
 
 ```bash
-php .agents/skills/e-disclosure-core/scripts/session.php --login   # открыть окно; пройти проверку в окне
+# один раз: в Chrome включить chrome://inspect/#remote-debugging (Allow remote debugging), затем
+php .agents/skills/e-disclosure-core/scripts/session.php --attach   # фоновая вкладка в твоем Chrome
 php .agents/skills/e-disclosure-core/scripts/search.php --query "Группа ЛСР"
 php .agents/skills/e-disclosure-core/scripts/events.php --id 4834 --year 2026 --type "собрани"
 php .agents/skills/e-disclosure-core/scripts/event.php --id=-Cp4FhiDXEUCkbiptKEYX-Cg-B-B --out /path/to/project/data/e-disclosure/2026-12-04/egm.txt
@@ -75,7 +76,7 @@ php .agents/skills/e-disclosure-core/scripts/session.php --check
 e-disclosure-core/
 ├── SKILL.md              # агенту: когда и как читать сайт
 ├── scripts/
-│   ├── session.php       # --login / --check / --close: окно Chrome с remote-debugging
+│   ├── session.php       # --attach / --check / --detach (Chrome пользователя); --login / --close (запасное окно)
 │   ├── browser.cjs       # чтение страницы/API/файла через CDP из одной вкладки окна (node, playwright)
 │   ├── search.php        # эмитенты по названию (api/search/companies)
 │   ├── company.php       # карточка эмитента и разделы
@@ -89,12 +90,13 @@ e-disclosure-core/
 └── tests/                # php tests/run.php: фикстуры живого сайта 2026-12-04
 ```
 
-Антибот сайта требует прохождения проверки при каждом запуске браузера и не принимает запросы вне окна. Поэтому `--login` запускает Chrome на рабочем столе, человек проходит проверку, окно уменьшается и остаётся открытым, а `browser.cjs` читает страницы и API из одной рабочей вкладки через CDP — без новых вкладок и активации окна, фокус у пользователя не забирается. Скрипты — тонкие: `EDClient`-fetch → чистые функции разбора → JSON.
+Антибот сайта не доверяет головным браузерам и запросам вне браузера, но доверяет обычному Chrome пользователя. Навык подключается к нему по CDP (отладка `chrome://inspect/#remote-debugging`), создаёт одну фоновую рабочую вкладку и читает из неё страницы (навигацией) и API (`fetch`) — без проверок, новых вкладок и смены фокуса. Скрипты — тонкие: `EDClient`-fetch → чистые функции разбора → JSON. Запасной режим — отдельное окно Chrome (`--login`), где проверку проходит человек.
 
 ## Правила
 
 - Навык только читает. Вход с логином, подписки и платные сервисы сайта не использует.
-- Проверку антибота проходит человек; навык её не разгадывает и не обходит. Окно Chrome не закрывать и не сворачивать (можно убрать за другие окна) — каждая новая проверка действие пользователя, а в свёрнутом окне challenge зависает.
+- Навык трогает только свою рабочую вкладку в Chrome пользователя: другие вкладки не читает и не активирует. Отладку Chrome пользователь включает и выключает сам.
+- Проверку антибота навык не разгадывает и не обходит; в обычном профиле она не появляется.
 - Один источник — один навык: только e-disclosure.ru. Поиск по текстам сообщений всех эмитентов (`/poisk-po-soobshheniyam`) и вторая площадка раскрытия (plus.rts.ru) не покрыты.
 
 ## Лицензия

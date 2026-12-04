@@ -107,7 +107,7 @@ final class EDClient
      */
     public static function fetch(string $url, ?array $form = null, int $timeout = 30, array $headers = [], ?int $captchaWait = null): array
     {
-        if (self::debugPort() !== null) {
+        if (self::cdpWs() !== null || self::debugPort() !== null) {
             return self::browserFetch($url, $form, $timeout, $captchaWait);
         }
         return self::fetchCurl($url, $form, $timeout, $headers);
@@ -208,7 +208,7 @@ final class EDClient
             throw new EDException("e-disclosure: {$s} (" . ($r['status'] ?? '-') . ', ' . strlen((string)($r['body'] ?? '')) . ' Б)', $s, [
                 'url' => $r['url'] ?? $url,
                 'hint' => match ($s) {
-                    'no-browser' => 'окно Chrome навыка не открыто: php <skill-dir>/scripts/session.php --login',
+                    'no-browser' => self::debugPort() === null ? 'Chrome пользователя не доступен: включи chrome://inspect/#remote-debugging (разреши подключение) и выполни session.php --attach; либо запасной режим --login' : 'окно Chrome навыка не открыто: php <skill-dir>/scripts/session.php --login',
                     'challenge', 'captcha' => 'проверка антибота не пройдена: пройди её в окне Chrome навыка (session.php --check покажет состояние); если окно закрыто — --login',
                     'forbidden' => 'IP отклонён антиботом: подожди 10–15 минут, не повторяй запросы сериями; при повторе — прокси (web-research-fallback)',
                     default => 'проверь окно и сессию: session.php --check',
@@ -222,7 +222,39 @@ final class EDClient
     // Окно Chrome (браузерный режим)
     // ------------------------------------------------------------------
 
-    /** Порт CDP открытого окна: env E_DISCLOSURE_CDP_PORT, затем конфиг debug_port. Null — окно не настроено. */
+    public const ENV_DEVTOOLS_PORT_FILE = 'E_DISCLOSURE_DEVTOOLS_ACTIVE_PORT';
+
+    /**
+     * WebSocket отладки настоящего Chrome пользователя (chrome://inspect/#remote-debugging):
+     * env E_DISCLOSURE_CDP_WS, затем файл DevToolsActivePort профиля (две строки: порт и путь).
+     * Null — отладка не включена или Chrome закрыт.
+     */
+    public static function cdpWs(): ?string
+    {
+        $env = getenv('E_DISCLOSURE_CDP_WS');
+        if (is_string($env) && str_starts_with($env, 'ws://')) {
+            return $env;
+        }
+        $file = getenv(self::ENV_DEVTOOLS_PORT_FILE) ?: (getenv('HOME') ?: '') . '/.config/google-chrome/DevToolsActivePort';
+        if (!is_string($file) || !is_file($file)) {
+            return null;
+        }
+        $lines = array_values(array_filter(array_map('trim', explode("\n", (string)file_get_contents($file))), static fn(string $l): bool => $l !== ''));
+        if (count($lines) < 2 || !ctype_digit($lines[0])) {
+            return null;
+        }
+        $port = (int)$lines[0];
+        $path = str_starts_with($lines[1], '/') ? $lines[1] : '/devtools/browser/' . $lines[1];
+        // порт жив?
+        $sock = @fsockopen('127.0.0.1', $port, $errno, $errstr, 1);
+        if ($sock === false) {
+            return null;
+        }
+        fclose($sock);
+        return "ws://127.0.0.1:{$port}{$path}";
+    }
+
+    /** Порт CDP открытого окна (запасной режим): env E_DISCLOSURE_CDP_PORT, затем конфиг debug_port. Null — окно не настроено. */
     public static function debugPort(): ?int
     {
         $env = getenv(self::ENV_CDP_PORT);
@@ -313,13 +345,14 @@ final class EDClient
     public static function browserFetch(string $url, ?array $form = null, int $timeout = 30, ?int $captchaWait = null, string $mode = 'page'): array
     {
         $mode = in_array($mode, ['page', 'api', 'download'], true) ? $mode : 'page';
+        $ws = self::cdpWs();
         $port = self::debugPort();
         $node = self::nodeBin();
         $modules = self::playwrightModules(null, dirname(__DIR__));
-        if ($port === null || $node === null || $modules === null) {
+        if (($ws === null && $port === null) || $node === null || $modules === null) {
             return ['status' => 0, 'body' => '', 'url' => $url, 'content_type' => '', 'state' => 'no-browser'];
         }
-        if (!self::browserAlive($port)) {
+        if ($ws === null && !self::browserAlive($port)) {
             return ['status' => 0, 'body' => '', 'url' => $url, 'content_type' => '', 'state' => 'no-browser'];
         }
         // тело страницы — через файл: exec() обрезает строку stdout ~73 КБ, HTML больше
@@ -328,7 +361,7 @@ final class EDClient
         $cmd = [
             'NODE_PATH=' . escapeshellarg($modules),
             escapeshellarg($node), escapeshellarg(dirname(__DIR__) . '/scripts/browser.cjs'),
-            '--port', (string)$port, '--url', escapeshellarg($url), '--out', escapeshellarg($tmp),
+            $ws !== null ? '--ws' : '--port', escapeshellarg($ws ?? (string)$port), '--url', escapeshellarg($url), '--out', escapeshellarg($tmp),
             '--wait', (string)($captchaWait ?? 180),
         ];
         if ($mode !== 'page') {
@@ -388,7 +421,7 @@ final class EDClient
             $form = null;
         }
         $r = self::browserFetch($url, $form, 60, $captchaWait, 'api');
-        if (self::debugPort() === null) {
+        if (self::cdpWs() === null && self::debugPort() === null) {
             // окно не настроено вовсе: curl (для сайтов без антибота и офлайн-тестов через env E_DISCLOSURE_BASE_URL);
             // настроено, но закрыто — остаёмся в no-browser, в сеть не идём
             $r = self::fetchCurl($url, $form, 60, ['Accept: application/json', 'X-Requested-With: XMLHttpRequest']);
@@ -427,13 +460,14 @@ final class EDClient
     /** Служебная команда browser.cjs: minimize | window-state. */
     public static function windowCommand(string $command): array
     {
+        $ws = self::cdpWs();
         $port = self::debugPort();
         $node = self::nodeBin();
         $modules = self::playwrightModules(null, dirname(__DIR__));
-        if ($port === null || $node === null || $modules === null || !self::browserAlive($port)) {
+        if (($ws === null && $port === null) || $node === null || $modules === null || ($ws === null && !self::browserAlive($port))) {
             return ['ok' => false, 'state' => 'no-browser'];
         }
-        $cmd = ['NODE_PATH=' . escapeshellarg($modules), escapeshellarg($node), escapeshellarg(dirname(__DIR__) . '/scripts/browser.cjs'), '--port', (string)$port, '--' . $command];
+        $cmd = ['NODE_PATH=' . escapeshellarg($modules), escapeshellarg($node), escapeshellarg(dirname(__DIR__) . '/scripts/browser.cjs'), $ws !== null ? '--ws' : '--port', escapeshellarg($ws ?? (string)$port), '--' . $command];
         $wid = self::config()['worker_target_id'] ?? null;
         if (is_string($wid) && $wid !== '') {
             $cmd[] = '--worker';
@@ -453,7 +487,42 @@ final class EDClient
         return $r;
     }
 
-    /** Закрыть окно Chrome навыка. */
+    /** Подключиться к настоящему Chrome: проверить отладку, создать рабочую вкладку, запомнить targetId. */
+    public static function attach(): array
+    {
+        $ws = self::cdpWs();
+        if ($ws === null) {
+            return ['ok' => false, 'state' => 'no-browser', 'hint' => 'включи в Chrome chrome://inspect/#remote-debugging (галочка «Allow remote debugging») и разреши подключение в диалоге; если Chrome запущен с другим профилем — задай E_DISCLOSURE_DEVTOOLS_ACTIVE_PORT=<путь к DevToolsActivePort>'];
+        }
+        $r = self::browserFetch(self::BASE . '/poisk-po-kompaniyam', null, 60, 10, 'page');
+        $st = self::state($r);
+        return ['ok' => $st === 'content', 'state' => $st, 'ws' => preg_replace('~/devtools/browser/.*~', '/devtools/browser/…', $ws), 'worker_target_id' => self::config()['worker_target_id'] ?? null, 'bytes' => strlen((string)($r['body'] ?? ''))]
+            + ($st === 'content' ? [] : ['hint' => 'рабочая вкладка создана, но сайт ответил ' . $st . ': посмотри вкладку «Интерфакс» в Chrome, при проверке пройди её']);
+    }
+
+    /** Закрыть рабочую вкладку в настоящем Chrome (конфиг очищается от worker_target_id). */
+    public static function detach(): array
+    {
+        $ws = self::cdpWs();
+        $wid = self::config()['worker_target_id'] ?? null;
+        $closed = false;
+        if ($ws !== null && is_string($wid) && $wid !== '') {
+            $node = self::nodeBin();
+            $modules = self::playwrightModules(null, dirname(__DIR__));
+            if ($node !== null && $modules !== null) {
+                $js = "const { chromium } = require('playwright'); (async () => { const b = await chromium.connectOverCDP(" . json_encode($ws) . ", { timeout: 45000 }); const cdp = await b.newBrowserCDPSession(); const t = (await cdp.send('Target.getTargets')).targetInfos.find(x => x.targetId === " . json_encode($wid) . "); if (t) { await cdp.send('Target.closeTarget', { targetId: t.targetId }); console.log('closed'); } else { console.log('absent'); } await b.close(); })().catch(e => { console.error(String(e).split('\n')[0]); process.exit(1); });";
+                $out = [];
+                exec('NODE_PATH=' . escapeshellarg($modules) . ' ' . escapeshellarg($node) . ' -e ' . escapeshellarg($js) . ' 2>/dev/null', $out, $rc);
+                $closed = ($out[0] ?? '') === 'closed';
+            }
+        }
+        $cfg = self::config();
+        unset($cfg['worker_target_id']);
+        $path = self::saveConfig($cfg);
+        return ['closed' => $closed, 'worker_target_id' => $wid, 'config' => $path];
+    }
+
+    /** Закрыть окно Chrome навыка (запасной режим). */
     public static function closeBrowser(): array
     {
         $cfg = self::config();

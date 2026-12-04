@@ -21,7 +21,7 @@ $run = static function (string $script, string $args = '', array $env = []) use 
     $j = $k === false ? null : json_decode(substr($txt, $k), true);
     return [$rc, is_array($j) ? $j : null];
 };
-$noNet = ['E_DISCLOSURE_CORE_CONFIG' => '/nonexistent/e-disclosure.json', 'E_DISCLOSURE_COOKIE' => '', 'E_DISCLOSURE_CDP_PORT' => '1']; // порт 1 — ничего не слушает
+$noNet = ['E_DISCLOSURE_CORE_CONFIG' => '/nonexistent/e-disclosure.json', 'E_DISCLOSURE_COOKIE' => '', 'E_DISCLOSURE_CDP_PORT' => '1', 'E_DISCLOSURE_DEVTOOLS_ACTIVE_PORT' => '/nonexistent/DevToolsActivePort']; // порт 1 и нет файла отладки — без браузера и без сети
 
 foreach ([
     ['search.php', '--query ""', 'нужен --query'],
@@ -47,5 +47,9 @@ check($rc === 1 && str_contains((string)($j['error'] ?? ''), 'no-browser') && st
 check($rc === 1 && str_contains((string)($j['error'] ?? ''), 'no-browser'), 'events.php: no-browser');
 [$rc, $j] = $run('session.php', '--close', $noNet);
 check($rc === 0 && ($j['mode'] ?? '') === 'close', 'session.php --close: код 0 и closed');
+[$rc, $j] = $run('session.php', '--attach', $noNet);
+check($rc === 1 && ($j['state'] ?? '') === 'no-browser' && str_contains((string)($j['hint'] ?? ''), 'chrome://inspect'), 'session.php --attach без отладки: no-browser с подсказкой chrome://inspect');
+[$rc, $j] = $run('session.php', '--detach', $noNet);
+check($rc === 0 && ($j['mode'] ?? '') === 'detach', 'session.php --detach: код 0');
 
 testFinish('e-disclosure-core scripts');

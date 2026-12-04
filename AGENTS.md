@@ -18,8 +18,8 @@
 
 ## Архитектура
 
-- **Чтение**: `EDClient::fetch()` → при `debug_port` (конфиг или `E_DISCLOSURE_CDP_PORT`) `browserFetch()` (node + `browser.cjs`, тело через файл `/tmp`, метаданные JSON в stdout; рабочая вкладка — `worker_target_id` из конфига, сохраняется автоматически), иначе `fetchCurl()` (cookie; для сайтов без антибота и офлайн-тестов через `E_DISCLOSURE_BASE_URL`).
-- **Вкладка и фокус**: одна рабочая вкладка, без новых вкладок и активации окна; HTML — навигацией вкладки, API/файлы — `fetch` из неё. Активация (`toFront`) только для проверки. В скрытой вкладке JS-challenge зависает — окно не сворачивать.
+- **Чтение**: `EDClient::fetch()` → при `cdpWs()` (настоящий Chrome: env `E_DISCLOSURE_CDP_WS` или файл `DevToolsActivePort` профиля) или `debug_port` (запасное окно) — `browserFetch()` (node + `browser.cjs`, тело через файл `/tmp`, метаданные JSON в stdout; рабочая вкладка — `worker_target_id` из конфига, сохраняется автоматически), иначе `fetchCurl()` (cookie; офлайн-тесты через `E_DISCLOSURE_BASE_URL`).
+- **Вкладка и фокус**: одна рабочая вкладка (targetId), без новых вкладок и активации окна; HTML — навигацией вкладки, API/файлы — `fetch` из неё. Активация (`toFront`) только для проверки. В обычном профиле Chrome проверка не появляется; в запасном окне вкладка должна быть видимой (в скрытой JS-challenge зависает).
 - **API**: `EDClient::api($path, $form, $captchaWait, $get)` — запрос изнутри страницы того же origin (`fetch` в контекстной вкладке): запросы мимо сетевого стека страницы получают 403. Ошибка — `EDException` с `state` и `hint`.
 - **Состояния** (`state()`): `content` | `challenge` | `captcha` | `forbidden` | `empty` | `short` | `http_N` | `no-browser`. `page()` бросает исключение на любом, кроме `content`.
 - **Парсеры** — чистые функции: `parseCompanyCard`, `parseSections`, `parseEvent`, `normalizeEvents`, `parseTodayEvents`, `parseDocuments`. Скрипты не разбирают HTML сами.

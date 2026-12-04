@@ -1,15 +1,20 @@
 <?php
 /**
- * session.php — окно Chrome для чтения e-disclosure.ru: вход, проверка, закрытие.
+ * session.php — доступ навыка к браузеру.
  *
- * Антибот сайта требует прохождения проверки («разверните картинку») при каждом запуске
- * браузера и не принимает cookies вне браузера. Поэтому браузер запускается один раз,
- * человек проходит проверку один раз, окно остаётся открытым (уменьшенным, не свёрнутым), и все
- * запросы навык делает из его вкладки (scripts/browser.cjs по CDP) без открытия новых вкладок.
+ * Основной режим — настоящий Chrome пользователя с включённой отладкой
+ * (chrome://inspect/#remote-debugging): антибот сайта доверяет обычному профилю, проверка
+ * не появляется, рабочая вкладка фоновая, фокус не забирается.
  *
- *   php session.php --login [--timeout 300]   открыть окно Chrome, дождаться прохождения проверки, запомнить порт
- *   php session.php --check                   жив ли браузер и проходит ли чтение (stdout: {ok, state, …})
- *   php session.php --close                   закрыть окно Chrome навыка
+ *   php session.php --attach    подключиться к Chrome пользователя, создать рабочую вкладку
+ *   php session.php --check     жив ли доступ (stdout: {ok, state, mode})
+ *   php session.php --detach    закрыть рабочую вкладку
+ *
+ * Запасной режим — отдельное окно Chrome с remote-debugging-port (машина без переключателя
+ * отладки): антибот требует прохождения проверки при каждом запуске окна, её проходит человек.
+ *
+ *   php session.php --login [--timeout 300]   открыть окно, дождаться проверки, уменьшить
+ *   php session.php --close                   закрыть окно
  */
 declare(strict_types=1);
 
@@ -17,28 +22,41 @@ require_once __DIR__ . '/../shared/EDClient.php';
 
 $args = EDClient::args($argv);
 $mode = $args['_'][0] ?? null;
-foreach (['login', 'check', 'close'] as $m) {
+foreach (['attach', 'detach', 'check', 'login', 'close'] as $m) {
     if (($args[$m] ?? false) === true) {
         $mode = $m;
     }
 }
 $mode ??= 'check';
 
+if ($mode === 'detach') {
+    EDClient::out(['mode' => 'detach'] + EDClient::detach());
+}
 if ($mode === 'close') {
-    $r = EDClient::closeBrowser();
-    EDClient::out(['mode' => 'close'] + $r);
+    EDClient::out(['mode' => 'close'] + EDClient::closeBrowser());
+}
+
+if ($mode === 'attach') {
+    $r = EDClient::attach();
+    if (!$r['ok']) {
+        EDClient::fail('Chrome пользователя не доступен: ' . ($r['state'] ?? '?'), ['mode' => 'attach'] + $r);
+    }
+    EDClient::out(['mode' => 'attach'] + $r + ['note' => 'навык читает сайт из фоновой вкладки твоего Chrome; окно и фокус не трогает. Выключить отладку или закрыть вкладку можно в любой момент — --check покажет.']);
 }
 
 if ($mode === 'check') {
+    $real = EDClient::cdpWs() !== null;
     $r = EDClient::browserState(EDClient::BASE . '/');
-    $ok = ($r['state'] ?? 'no-browser') === 'content';
-    if (!$ok) {
-        EDClient::fail('браузер не читает сайт: ' . ($r['state'] ?? 'no-browser'), ['mode' => 'check'] + $r + ['hint' => ($r['state'] ?? '') === 'no-browser' ? 'php <skill-dir>/scripts/session.php --login' : 'пройди проверку в окне Chrome или перезапусти --login']);
+    $st = $r['state'] ?? 'no-browser';
+    if ($st !== 'content') {
+        EDClient::fail('браузер не читает сайт: ' . $st, ['mode' => 'check', 'browser' => $real ? 'user-chrome' : (EDClient::debugPort() !== null ? 'window' : null)] + $r + [
+            'hint' => $real ? 'рабочая вкладка создана/проверена, сайт ответил ' . $st . ': пройди проверку в Chrome' : ($st === 'no-browser' ? 'php <skill-dir>/scripts/session.php --attach (основной) или --login (запасной)' : 'пройди проверку или перезапусти --attach/--login'),
+        ]);
     }
-    EDClient::out(['mode' => 'check'] + $r);
+    EDClient::out(['mode' => 'check', 'browser' => $real ? 'user-chrome' : 'window'] + $r);
 }
 
-// -- login
+// -- login (запасной режим): отдельное окно Chrome, проверку проходит человек
 $timeout = (int)EDClient::opt($args, 'timeout', 300);
 $node = EDClient::nodeBin();
 $modules = EDClient::playwrightModules(null, dirname(__DIR__));
@@ -66,7 +84,7 @@ $cmd = implode(' ', [
     escapeshellarg(EDClient::BASE . '/'),
     '> /dev/null 2>&1 & echo $!',
 ]);
-fwrite(STDERR, "Открываю Chrome (порт {$port}, профиль {$profile}). Если появится проверка — пройди её в окне; жду до {$timeout} с, затем окно свернётся само.\n");
+fwrite(STDERR, "Открываю Chrome (порт {$port}, профиль {$profile}). Если появится проверка — пройди её в окне; жду до {$timeout} с, затем окно уменьшится само.\n");
 $pid = (int)trim((string)shell_exec($cmd));
 $tmp = sys_get_temp_dir() . '/ed-state-' . getmypid() . '.json';
 $deadline = microtime(true) + $timeout;
@@ -108,5 +126,5 @@ EDClient::out([
     'worker_target_id' => EDClient::config()['worker_target_id'] ?? null,
     'window' => ['state' => $min['windowState'] ?? null, 'width' => $min['width'] ?? null, 'height' => $min['height'] ?? null],
     'config' => $path,
-    'note' => 'окно Chrome оставлено открытым и уменьшено: не закрывай и не сворачивай его (можно убрать за другие окна или на другой рабочий стол). Навык читает из этой вкладки и фокус не забирает; при новой проверке выведет окно вперёд и попросит её пройти.',
+    'note' => 'запасной режим: окно Chrome оставлено открытым и уменьшено. Не закрывай и не сворачивай его (можно убрать за другие окна). Основной режим — твой Chrome с отладкой: --attach.',
 ]);
