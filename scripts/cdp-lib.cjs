@@ -109,22 +109,18 @@ async function runRequest({ page, workerId, toFront, url, form = {}, mode = 'pag
   let st = 'empty', html = '', status = null, finalUrl = url, bytes = 0, title = '', ct = '', told = false, broughtToFront = false, navigated = false;
   try {
     if (!isApi && !isDownload) {
-      // HTML-страница: навигация фоновой вкладки (fetch к HTML антибот встречает captcha); вкладка не активируется
+      // HTML-страница: навигация ОДИН раз (fetch к HTML антибот встречает captcha).
+      // Дальше ждём контент поллингом БЕЗ повторного goto: перезагрузка сбрасывает капчу,
+      // которую решает человек, — отсюда был бесконечный refresh и повторные просьбы (04.12).
+      status = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 }).then(r => r && r.status()).catch(() => null);
       for (;;) {
-        status = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 }).then(r => r && r.status()).catch(() => null);
-        let s2 = 'empty';
-        for (let i = 0; i < Math.round(waitSec * 2); i++) {
-          try { html = await page.content(); } catch (e) { await sleep(500); continue; }
-          s2 = state(html, status);
-          if (s2 !== 'challenge' && s2 !== 'empty') break;
-          if (Date.now() > deadline) break;
-          await sleep(500);
-        }
-        st = s2;
-        if (st === 'captcha' && !told) { await toFront(); broughtToFront = true; told = true; console.error('Проверка антибота в окне Chrome: пройди её (разверни картинку). Жду до ' + Math.max(0, Math.round((deadline - Date.now()) / 1000)) + ' с.'); }
-        if (st === 'challenge' && !told && Date.now() - t0 > 15000) { await toFront(); told = true; console.error('JS-challenge не проходит в скрытой вкладке: окно выведено вперёд (не сворачивай его — можно уменьшить или убрать за другие окна).'); }
-        if ((st === 'captcha' || st === 'challenge') && Date.now() < deadline) { await sleep(1000); continue; }
-        break;
+        try { html = await page.content(); } catch (e) { html = ''; }
+        st = state(html, status);
+        if (st !== 'challenge' && st !== 'captcha' && st !== 'empty') break;
+        if (Date.now() > deadline) break;
+        if (st === 'captcha' && !told) { await toFront(); broughtToFront = true; told = true; console.error('Проверка антибота в окне Chrome: пройди её (разверни картинку). Жду до ' + Math.max(0, Math.round((deadline - Date.now()) / 1000)) + ' с; страницу не перезагружаю.'); }
+        if (st === 'challenge' && !told && Date.now() - t0 > 15000) { await toFront(); broughtToFront = true; told = true; console.error('JS-challenge не проходит в скрытой вкладке: окно выведено вперёд (не сворачивай его — можно уменьшить или убрать за другие окна).'); }
+        await sleep(700);
       }
       finalUrl = page.url();
       if (st === 'content') status = status ?? 200;

@@ -7,7 +7,7 @@
  */
 declare(strict_types=1);
 
-$tests = ['docs/skill-md.php', 'shared/client.php', 'scripts/cli.php', 'scripts/daemon.php'];
+$tests = ['docs/skill-md.php', 'shared/client.php', 'scripts/cli.php', 'scripts/daemon.php', 'scripts/cdp-lib.php'];
 $fail = [];
 foreach ($tests as $t) {
     $o = [];
