@@ -41,6 +41,12 @@ if ($mode === 'close') {
 }
 
 if ($mode === 'attach') {
+    // явный opt-in в Chrome пользователя: снимаем режим отдельного окна
+    $cfg = EDClient::config();
+    if (!empty($cfg['prefer_window'])) {
+        $cfg['prefer_window'] = false;
+        EDClient::saveConfig($cfg);
+    }
     $r = EDClient::attach();
     if (!$r['ok']) {
         EDClient::fail('Chrome пользователя не доступен: ' . ($r['state'] ?? '?'), ['mode' => 'attach'] + $r);
@@ -82,9 +88,18 @@ if (!is_dir($profile)) {
 $cmd = implode(' ', [
     escapeshellarg($chrome),
     '--no-first-run', '--no-default-browser-check', '--disable-dev-shm-usage',
+    // лёгкий режим: чистый профиль, одна вкладка, без фоновых сервисов и отчётов.
+    // GPU и sandbox НЕ отключаем — антибот проверяет отпечаток; headless тоже нельзя.
+    '--disable-background-networking', '--disable-sync', '--disable-extensions',
+    '--disable-component-update', '--disable-default-apps', '--disable-breakpad',
+    '--disable-domain-reliability', '--no-pings', '--mute-audio',
+    '--disable-features=Translate,MediaRouter,OptimizationHints,BackForwardCache,AcceptCHFrame',
+    // вкладка живёт, даже когда окно за другими окнами (пользователь продолжает работать)
+    '--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding',
+    '--renderer-process-limit=2', '--js-flags=--max-old-space-size=384',
     '--user-data-dir=' . escapeshellarg($profile),
     '--remote-debugging-port=' . $port,
-    '--window-size=1400,950', '--window-position=300,150',
+    '--window-size=1000,760', '--window-position=300,150',
     escapeshellarg(EDClient::BASE . '/'),
     '> /dev/null 2>&1 & echo $!',
 ]);
@@ -111,6 +126,7 @@ $cfg = EDClient::config();
 $cfg['debug_port'] = $port;
 $cfg['browser_pid'] = $pid;
 $cfg['session_profile'] = $profile;
+$cfg['prefer_window'] = true; // окно — основной режим: Chrome пользователя не трогаем
 $cfg['saved_at'] = gmdate('Y-m-d H:i:s') . ' UTC';
 $ua = EDClient::browserUserAgent($port);
 if (is_string($ua) && $ua !== '') {
@@ -130,5 +146,5 @@ EDClient::out([
     'worker_target_id' => EDClient::config()['worker_target_id'] ?? null,
     'window' => ['state' => $min['windowState'] ?? null, 'width' => $min['width'] ?? null, 'height' => $min['height'] ?? null],
     'config' => $path,
-    'note' => 'запасной режим: окно Chrome оставлено открытым и уменьшено. Не закрывай и не сворачивай его (можно убрать за другие окна). Основной режим — твой Chrome с отладкой: --attach.',
+    'note' => 'режим окна (основной): отдельный лёгкий Chrome со своим профилем, окно уменьшено. Не закрывай и не сворачивай его (можно убрать за другие окна). Chrome пользователя навык не трогает. Вернуться к нему — явный --attach.',
 ]);

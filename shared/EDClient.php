@@ -19,6 +19,7 @@ final class EDClient
     public const ENV_PLAYWRIGHT_MODULES = 'E_DISCLOSURE_CORE_PLAYWRIGHT_MODULES';
     public const ENV_CHROME = 'E_DISCLOSURE_CORE_CHROME';
     public const ENV_CDP_PORT = 'E_DISCLOSURE_CDP_PORT';
+    public const ENV_MODE = 'E_DISCLOSURE_CORE_MODE';
 
     /** @var array<string,mixed>|null */
     private static ?array $config = null;
@@ -229,8 +230,21 @@ final class EDClient
      * env E_DISCLOSURE_CDP_WS, затем файл DevToolsActivePort профиля (две строки: порт и путь).
      * Null — отладка не включена или Chrome закрыт.
      */
+    /** Режим отдельного окна (свой профиль, не трогать Chrome пользователя): env E_DISCLOSURE_CORE_MODE=window или конфиг prefer_window=true. */
+    public static function preferWindow(): bool
+    {
+        $env = getenv(self::ENV_MODE);
+        if (is_string($env) && strtolower($env) === 'window') {
+            return true;
+        }
+        return (bool)(self::config()['prefer_window'] ?? false);
+    }
+
     public static function cdpWs(): ?string
     {
+        if (self::preferWindow()) {
+            return null; // режим окна: Chrome пользователя не детектим и не трогаем
+        }
         $env = getenv('E_DISCLOSURE_CDP_WS');
         if (is_string($env) && str_starts_with($env, 'ws://')) {
             return $env;

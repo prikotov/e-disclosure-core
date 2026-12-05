@@ -102,4 +102,20 @@ check(EDClient::abs('/portal/files.aspx?id=1&type=2') === 'https://e-disclosure.
 check(EDClient::abs('https://www.e-disclosure.ru/portal/FileLoad.ashx?Fileid=5') === 'https://www.e-disclosure.ru/portal/FileLoad.ashx?Fileid=5', 'abs: абсолютный www');
 check(EDClient::abs('https://evil.example/x') === '', 'abs: чужой домен → пусто');
 
+// --- режим окна: prefer_window / cdpWs (Chrome пользователя не трогаем) ---
+$tmpCfg = sys_get_temp_dir() . '/ed-test-cfg-' . getmypid() . '.json';
+putenv('E_DISCLOSURE_CORE_CONFIG=' . $tmpCfg);
+putenv('E_DISCLOSURE_CORE_MODE');
+EDClient::saveConfig(['prefer_window' => true], $tmpCfg);
+check(EDClient::preferWindow() === true, 'preferWindow: конфиг prefer_window=true');
+check(EDClient::cdpWs() === null, 'cdpWs: режим окна → null (Chrome пользователя не детектится)');
+EDClient::saveConfig(['prefer_window' => false], $tmpCfg);
+check(EDClient::preferWindow() === false, 'preferWindow: prefer_window=false → обычный режим');
+putenv('E_DISCLOSURE_CORE_MODE=window');
+check(EDClient::preferWindow() === true, 'preferWindow: env E_DISCLOSURE_CORE_MODE=window');
+check(EDClient::cdpWs() === null, 'cdpWs: env window → null');
+putenv('E_DISCLOSURE_CORE_MODE');
+putenv('E_DISCLOSURE_CORE_CONFIG');
+@unlink($tmpCfg);
+
 testFinish('e-disclosure-core shared');
