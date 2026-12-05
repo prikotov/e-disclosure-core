@@ -30,6 +30,7 @@ foreach ([
     ['event.php', '--id "bad id!"', 'нужен --id <pseudoGUID>'],
     ['documents.php', '', 'нужен --id'],
     ['download.php', '--file-id 1', 'нужны --file-id'],
+    ['search-messages.php', '--query ""', 'нужен --query'],
 ] as [$script, $args, $needle]) {
     [$rc, $j] = $run($script, $args, $noNet);
     check($rc === 1 && ($j['ok'] ?? true) === false && str_contains((string)($j['error'] ?? ''), $needle), "{$script}: без аргументов → код 1, «{$needle}»");
@@ -43,6 +44,10 @@ foreach (['company.php --id 4834', 'event.php --id=-Cp4FHiDXEUCkbiptKEYX-Cg-B-B'
 }
 [$rc, $j] = $run('search.php', '--query "ЛСР"', $noNet);
 check($rc === 1 && str_contains((string)($j['error'] ?? ''), 'no-browser') && str_contains((string)($j['hint'] ?? ''), '--login'), 'search.php: no-browser с подсказкой --login');
+[$rc, $j] = $run('search-messages.php', '--query "дивиденд" --from 2026-01-01', $noNet);
+check($rc === 1 && str_contains((string)($j['error'] ?? ''), 'DD.MM.YYYY'), 'search-messages.php: плохой формат даты → отказ');
+[$rc, $j] = $run('search-messages.php', '--query "дивиденд"', $noNet);
+check($rc === 1 && (($j['state'] ?? '') === 'no-browser' || str_contains((string)($j['error'] ?? ''), 'окно навыка')), 'search-messages.php: без окна → отказ');
 [$rc, $j] = $run('events.php', '--id 4834', $noNet);
 check($rc === 1 && str_contains((string)($j['error'] ?? ''), 'no-browser'), 'events.php: no-browser');
 [$rc, $j] = $run('session.php', '--close', $noNet);

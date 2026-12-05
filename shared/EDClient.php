@@ -535,6 +535,43 @@ final class EDClient
      *
      * @param array<string,string>|null $form
      */
+    /** Поиск по сообщениям всех эмитентов (UI-автоматизация /poisk-po-soobshheniyam, окно навыка). */
+    public static function seventsSearch(string $query, string $company = '', int $size = 20, int $page = 1, string $from = '', string $to = '', int $wait = 90): array
+    {
+        $port = self::debugPort();
+        $node = self::nodeBin();
+        $modules = self::playwrightModules(null, dirname(__DIR__));
+        if ($port === null || $node === null || $modules === null) {
+            throw new EDException('поиск сообщений требует окно навыка: php <skill-dir>/scripts/session.php --login', 'no-browser');
+        }
+        $tmp = tempnam(sys_get_temp_dir(), 'ed-sevents-');
+        $wid = (string)(self::config()['worker_target_id'] ?? '');
+        $cmd = [
+            'NODE_PATH=' . escapeshellarg($modules),
+            escapeshellarg($node), escapeshellarg(dirname(__DIR__) . '/scripts/browser.cjs'),
+            '--port', escapeshellarg((string)$port), '--sevents', '--out', escapeshellarg($tmp), '--wait', (string)$wait,
+            '--query', escapeshellarg($query), '--company', escapeshellarg($company), '--size', (string)$size, '--page', (string)$page,
+        ];
+        if ($from !== '') { $cmd[] = '--from'; $cmd[] = escapeshellarg($from); }
+        if ($to !== '') { $cmd[] = '--to'; $cmd[] = escapeshellarg($to); }
+        if ($wid !== '') { $cmd[] = '--worker'; $cmd[] = escapeshellarg($wid); }
+        $out = [];
+        exec(implode(' ', $cmd) . ' 2>/dev/null', $out, $rc);
+        $j = json_decode((string)(end($out) ?: ''), true);
+        if (is_array($j) && !empty($j['worker_target_id']) && $j['worker_target_id'] !== $wid) {
+            $cfg = self::config();
+            $cfg['worker_target_id'] = (string)$j['worker_target_id'];
+            self::saveConfig($cfg);
+        }
+        $body = is_file($tmp) ? (string)file_get_contents($tmp) : '';
+        @unlink($tmp);
+        if (!is_array($j) || empty($j['ok'])) {
+            throw new EDException('поиск сообщений: ' . ($j['state'] ?? 'no-browser'), (string)($j['state'] ?? 'no-browser'), ['hint' => 'окно навыка: php <skill-dir>/scripts/session.php --login']);
+        }
+        $data = json_decode($body, true);
+        return is_array($data) ? $data : [];
+    }
+
     public static function api(string $pathOrUrl, ?array $form = null, ?int $captchaWait = null, bool $get = false): mixed
     {
         $url = str_starts_with($pathOrUrl, 'http') ? $pathOrUrl : self::BASE . (str_starts_with($pathOrUrl, '/') ? '' : '/') . $pathOrUrl;

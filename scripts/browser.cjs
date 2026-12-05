@@ -26,10 +26,11 @@ const isApi = argv.includes('--api');
 const isDownload = argv.includes('--download');
 const doShrink = argv.includes('--shrink');
 const doState = argv.includes('--window-state');
+const doSevents = argv.includes('--sevents');
 const workerOpt = opt('worker', '');
 const form = {};
 for (let i = 0; i < argv.length - 1; i++) if (argv[i] === '--form') { const kv = argv[i + 1]; const j = kv.indexOf('='); if (j > 0) form[kv.slice(0, j)] = kv.slice(j + 1); }
-if (!url && !doShrink && !doState) { console.error('нужен --url'); process.exit(2); }
+if (!url && !doShrink && !doState && !doSevents) { console.error('нужен --url'); process.exit(2); }
 const emit = (r, code) => { console.log(JSON.stringify(r)); process.exit(code); };
 
 (async () => {
@@ -47,6 +48,12 @@ const emit = (r, code) => { console.log(JSON.stringify(r)); process.exit(code); 
     }
     const { page, workerId, cdp } = await lib.prepareWorker({ browser, workerOpt, realChrome: Boolean(ws) });
     const { toFront } = lib.helpers(cdp, workerId);
+    if (doSevents) {
+      const sr = await lib.runSeventsSearch({ page, query: opt('query', ''), company: opt('company', ''), dateStart: opt('from', ''), dateFinish: opt('to', ''), size: Number(opt('size', '20')), pageNum: Number(opt('page', '1')), waitSec });
+      if (out && sr.json) require('fs').writeFileSync(out, JSON.stringify(sr.json));
+      await browser.close().catch(() => {});
+      emit({ ok: sr.ok, state: sr.state, status: sr.status, worker_target_id: workerId, bytes: sr.json ? JSON.stringify(sr.json).length : 0 }, sr.ok ? 0 : 1);
+    }
     const r = await lib.runRequest({ page, workerId, toFront, url, form, mode: isDownload ? 'download' : (isApi ? 'api' : 'page'), waitSec, out });
     await browser.close().catch(() => {}); // только отключение: Chrome остаётся открытым
     emit(r, r.ok ? 0 : 1);

@@ -45,7 +45,7 @@
 |---|---|
 | Главная + события дня | `/` |
 | Поиск компаний | `/poisk-po-kompaniyam` (JS; API ниже) |
-| Поиск по сообщениям | `/poisk-po-soobshheniyam` (POST `/search/newsfeed`, поля `query`, `branches`, `eventGroups`) — навыком не покрыт |
+| Поиск по сообщениям | `/poisk-po-soobshheniyam` → UI-клик `#sendButton` → AJAX **`/api/search/sevents`** (`foundEventsList`: companyID/companyName/eventName/pseudoGUID/pubDate/eventDate). Прямой POST формы даёт **400 E001** (виджеты селекторов + сессия) — рабочий путь UI-автоматизация; покрыт `search-messages.php` |
 | Карточка эмитента | `/portal/company.aspx?id={id}` |
 | Сообщение | `/portal/event.aspx?EventId={pseudoGUID}` (не `view/event.xhtml?rid=` — 404). **Суффикс `-B-B` — часть id**: API и events.php отдают полный `pseudoGUID`; обрезанный id (без хвоста) → 404 «Запрошенная страница не существует», проверено живьём 04.12.2026 на ПАО «Интер РАО» (id 12213). Копировать id целиком. |
 | Раздел документов | `/portal/files.aspx?id={id}&type={N}` |
@@ -95,5 +95,9 @@
 - Сайт и API отдают МСК; `pub_date` уже в МСК, без смещения.
 - **Chrome и подтверждение отладки (04.12.2026, живьём)**: переключатель `chrome://inspect/#remote-debugging` даёт диалог разрешения на КАЖДОЕ новое CDP-соединение, а не один раз на профиль. Разовые подключения на каждый запрос навыка = серия диалогов у пользователя (>5 за сессию). Лечение: демон с одним постоянным соединением (`scripts/daemon.cjs`, unix-сокет); после перезапуска Chrome диалог будет один раз при новом подключении демона.
 - **Свежая рабочая вкладка и captcha (04.12.2026)**: вкладка, созданная заново (или после долгого простоя), может получить captcha антибота даже в доверенном профиле; в фоновом состоянии JS-challenge не тикает. Навык выводит вкладку вперёд один раз и ждёт человека; после прохождения cookies сессии работают дальше.
+
+**Поиск по сообщениям (05.12.2026, живьём).** Страница `/poisk-po-soobshheniyam` — JS-SPA (RequireJS + jQuery). Реальный запрос: клик `#sendButton` → `s()` собирает `filter` → `$.ajax POST /api/search/sevents` с сериализацией формы `#sEventSearchForm` (поля `eventTypeTerm`, `radView=0`, `dateStart`/`dateFinish` DD.MM.YYYY, `textfieldEvent`, `radReg=FederalDistricts`, `districtsCheckboxGroup=-1`, `regionsCheckboxGroup=-1`, `branchesCheckboxGroup=-1`, `textfieldCompany`, `lastPageSize`, `lastPageNumber`, `query`, `queryEvent`). Ответ `{foundEventsList:[{companyID, companyName, eventName, highlighted, pseudoGUID, pubDate, eventDate, agency, isCorrectedByAnotherEvent}], pagingInfo}`. **Прямой POST формы (даже с токенами) даёт 400 `{"errors":["E001"]}`** — рабочий путь только UI-клик (`search-messages.php` через `runSeventsSearch`). Период по умолчанию — последний месяц; `--from/--to` расширяют.
+
+**plus.rts.ru (05.12.2026):** домен **NXDOMAIN** (не резолвится) — сайт мёртв, покрывать нечего. Живы www.rts.ru и www.disclosure.ru (другие площадки).
 
 **Исправлено (05.12.2026):** навык больше не создаёт новых окон/вкладок без нужды. В режиме окна `prepareWorker` переиспользует любую существующую e-disclosure вкладку (`pages0[0]`), новую создаёт в существующем окне (`newWindow:false`); `--login` сохраняет `worker_target_id` сразу и передаёт `--worker`. Одно окно, одна вкладка, переиспользуется → свежих challenge нет. Проверено живьём: серия чтений search/events/today — одна вкладка, targetId стабилен, капчи нет. Наблюдение пользователя: из трёх окон два были без капчи (живые cookie), одно с капчей (свежий target) — переиспользование одной вкладки решает вопрос.

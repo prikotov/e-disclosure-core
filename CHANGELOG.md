@@ -1,5 +1,12 @@
 # Изменения
 
+## 0.4.8 — 2026-12-05 09:10 UTC
+
+- Запрос Дмитрия: покрыть поиск по текстам сообщений всех эмитентов (`/poisk-po-soobshheniyam`) и plus.rts.ru.
+- **`search-messages.php`** + `EDClient::seventsSearch` + `cdp-lib.runSeventsSearch` + `browser.cjs --sevents`: UI-автоматизация страницы поиска (заполнение формы, клик #sendButton, перехват AJAX `/api/search/sevents`). Прямой POST формы даёт 400 E001 — рабочий путь UI-клик. Поля --query/--company/--from/--to/--page/--size; ответ events[] (company_id/name, event_name, guid, pub_date, event_date, agency, url). Живьём: «дивиденд» → 1200 событий.
+- **plus.rts.ru — NXDOMAIN (сайт мёртв)**, покрывать нечего; задокументировано.
+- references/site.md: верный endpoint `/api/search/sevents` (был ошибочно newsfeed), поля формы, 400 E001 при прямом POST. Тесты: отказы search-messages (без query, плохая дата, без окна).
+
 ## 0.4.7 — 2026-12-05 08:27 UTC
 
 - Проблема (жалоба Дмитрия): e-disclosure лез запросами в Chrome пользователя, хотя решено работать в отдельном окне. Причина: суб-агент (автономный прогон разбора) вызвал `--attach` по **устаревшей подсказке** session.php «--attach (основной) или --login (запасной)»; attach сбросил `prefer_window=false` и демон подключился к Chrome пользователя (порт 9222).

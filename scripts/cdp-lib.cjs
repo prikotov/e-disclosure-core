@@ -195,4 +195,46 @@ async function closeWorker({ browser, workerOpt = '' }) {
   return { closed: true, worker_target_id: t.targetId };
 }
 
-module.exports = { WORKER_URL, state, sleep, connect, prepareWorker, helpers, runRequest, windowCommand, closeWorker };
+// Поиск по сообщениям всех эмитентов: UI-автоматизация страницы /poisk-po-soobshheniyam.
+// Заполняет форму, кликает #sendButton, перехватывает AJAX /api/search/sevents (foundEventsList).
+// Прямой POST формы даёт 400 E001 — рабочий путь именно клик (виджеты селекторов + сессия).
+async function runSeventsSearch({ page, query = '', company = '', dateStart = '', dateFinish = '', size = 20, pageNum = 1, waitSec = 90 }) {
+  const url = 'https://www.e-disclosure.ru/poisk-po-soobshheniyam';
+  const deadline = Date.now() + waitSec * 1000;
+  await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 }).catch(() => null);
+  let st = 'empty';
+  for (;;) {
+    let html = ''; try { html = await page.content(); } catch (e) { html = ''; }
+    st = state(html, 200);
+    if (st !== 'challenge' && st !== 'captcha' && st !== 'empty') break;
+    if (Date.now() > deadline) break;
+    await sleep(700);
+  }
+  if (st !== 'content') return { ok: false, state: st };
+  return await page.evaluate(async ({ query, company, dateStart, dateFinish, size, pageNum }) => {
+    const $ = window.jQuery;
+    if (!$) return { ok: false, state: 'no-jquery' };
+    let respJson = null, respStatus = null;
+    const orig = $.ajax;
+    $.ajax = function (opts) {
+      const p = orig.apply(this, arguments);
+      if (String(opts.url).includes('/search/sevents')) {
+        p.done(d => { respJson = d; respStatus = 200; }).fail(x => { respStatus = x.status; respJson = x.responseJSON || null; });
+      }
+      return p;
+    };
+    $('#textfieldEvent').val(query);
+    $('#textfieldCompany').val(company);
+    if (dateStart) $('input[name=dateStart]').val(dateStart);
+    if (dateFinish) $('input[name=dateFinish]').val(dateFinish);
+    $('#lastPageSize').val(String(size));
+    $('#lastPageNumber').val(String(pageNum));
+    $('#sendButton').click();
+    const t0 = Date.now();
+    while (respStatus === null && Date.now() - t0 < 30000) await new Promise(r => setTimeout(r, 300));
+    $.ajax = orig;
+    return { ok: respStatus === 200, status: respStatus, state: respStatus === 200 ? 'content' : 'http_' + respStatus, json: respJson };
+  }, { query, company, dateStart, dateFinish, size, pageNum });
+}
+
+module.exports = { WORKER_URL, state, sleep, connect, prepareWorker, helpers, runRequest, runSeventsSearch, windowCommand, closeWorker };
