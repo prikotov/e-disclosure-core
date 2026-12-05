@@ -39,29 +39,31 @@ async function prepareWorker({ browser, workerOpt = '', realChrome }) {
   const ctx = browser.contexts()[0] || (await browser.newContext());
   const targets = await cdp.send('Target.getTargets');
   const pages0 = targets.targetInfos.filter(t => t.type === 'page' && /^https:\/\/(www\.)?e-disclosure\.ru/.test(t.url));
+  // Окно навыка: все e-disclosure вкладки наши — берём любую существующую, окон не плодим.
+  // Chrome пользователя: только явный worker/#ed-worker (чужие вкладки не трогаем).
   const workerTarget = targets.targetInfos.find(t => t.type === 'page' && (workerOpt && t.targetId === workerOpt))
     || targets.targetInfos.find(t => t.type === 'page' && t.url.includes('#ed-worker'))
-    || (pages0.length === 1 ? pages0[0] : null);
+    || (!realChrome ? (pages0[0] || null) : (pages0.length === 1 ? pages0[0] : null));
   let workerId = workerTarget ? workerTarget.targetId : null;
 
   const findByUrl = () => ctx.pages().find(p => p.url().includes('#ed-worker')) || null;
   let page = findByUrl() || null;
   if (!page && workerId) {
-    for (let i = 0; i < 20 && !page; i++) { await sleep(100); page = ctx.pages().find(p => p.url().includes('#ed-worker')) || null; }
-    if (!page) {
-      const info = targets.targetInfos.find(t => t.targetId === workerId);
-      if (info) page = ctx.pages().find(p => p.url() === info.url) || null;
+    const info = targets.targetInfos.find(t => t.targetId === workerId);
+    for (let i = 0; i < 20 && !page; i++) {
+      await sleep(100);
+      page = ctx.pages().find(p => p.url().includes('#ed-worker') || (info && p.url() === info.url)) || null;
     }
   }
   if (!page) {
-    // настоящий Chrome: фоновая вкладка проходит без проверки (профиль доверенный);
-    // отдельное окно: видимое окно (скрытая вкладка не проходит JS-challenge)
+    // ОДНА вкладка в существующем окне (не новое окно!): в окне навыка видима,
+    // в Chrome пользователя — фоновая (доверенный профиль). Новое окно/вкладка = свежий challenge антибота.
     const created = realChrome
       ? await cdp.send('Target.createTarget', { url: WORKER_URL, background: true })
-      : await cdp.send('Target.createTarget', { url: WORKER_URL, newWindow: true, width: 900, height: 700 });
+      : await cdp.send('Target.createTarget', { url: WORKER_URL, newWindow: false });
     workerId = created.targetId;
     console.error('Рабочая вкладка создана заново.');
-    for (let i = 0; i < 50 && !page; i++) { await sleep(100); page = findByUrl(); }
+    for (let i = 0; i < 50 && !page; i++) { await sleep(100); page = findByUrl() || ctx.pages().find(p => p.url() === WORKER_URL) || null; }
     if (!page) { const e = new Error('не удалось создать рабочую вкладку'); e.state = 'no-worker'; e.workerId = workerId; throw e; }
     for (let i = 0; i < 40; i++) { const h = await page.content().catch(() => ''); if (!isStub(h) && h.length > 1500) break; await sleep(250); }
   }

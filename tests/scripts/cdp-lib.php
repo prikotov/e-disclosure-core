@@ -22,6 +22,14 @@ if ($node !== null && $modules !== null) {
     check(($j['gotoCount'] ?? -1) === 1, 'ожидание капчи: goto ровно один раз (капча не перезагружается)');
     check(($j['toFrontCount'] ?? -1) === 1, 'вкладка выведена вперёд ровно один раз');
     check(($j['state'] ?? '') === 'content' && ($j['ok'] ?? false) === true, 'после прохождения капчи — content');
+    // prepareWorker: не плодит окон/вкладок (новое окно = свежий challenge антибота)
+    $fx2 = dirname(__DIR__) . '/fixtures/cdp-prepareworker.cjs';
+    $out2 = [];
+    exec('NODE_PATH=' . escapeshellarg($modules) . ' ' . escapeshellarg($node) . ' ' . escapeshellarg($fx2) . ' 2>/dev/null', $out2, $rc2);
+    $k = json_decode((string)($out2[0] ?? ''), true) ?: [];
+    check($rc2 === 0, 'prepareWorker: код 0');
+    check(($k['case1_createCalls'] ?? -1) === 0 && ($k['case1_workerId'] ?? '') === 'A', 'prepareWorker: существующая вкладка переиспользуется, окон не создаётся');
+    check(($k['case2_createCalls'] ?? -1) === 1 && ($k['case2_newWindow'] ?? true) === false, 'prepareWorker: новая вкладка в существующем окне (newWindow=false), не новое окно');
 } else {
     fwrite(STDERR, "SKIP: cdp-lib runRequest (нет node/playwright)\n");
 }

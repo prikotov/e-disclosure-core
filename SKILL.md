@@ -4,9 +4,9 @@ description: "e-disclosure.ru — Центр раскрытия корпорат
 package: https://github.com/prikotov/e-disclosure-core
 license: MIT
 depends_on: []
-version: 0.4.0
-updated: 2026-12-05 03:57 UTC
-hash: de9886f8aadfc1cb613dbdc40c9a6402876e1a7b6053540a5bd59b8e92e166db
+version: 0.4.1
+updated: 2026-12-05 04:07 UTC
+hash: 69d1d2b5c0cd41b17afb974ad16a657b4727ee13cf20091e1d4697b7d95609ab
 ---
 
 # E-Disclosure Core

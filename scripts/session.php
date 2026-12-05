@@ -110,11 +110,19 @@ $deadline = microtime(true) + $timeout;
 $state = 'starting';
 while (microtime(true) < $deadline) {
     usleep(1000000);
-    $cmdState = implode(' ', ['NODE_PATH=' . escapeshellarg($modules), escapeshellarg($node), escapeshellarg(__DIR__ . '/browser.cjs'), '--port', $port, '--url', escapeshellarg(EDClient::BASE . '/'), '--wait', '1', '--out', escapeshellarg($tmp)]);
+    $cmdArr = ['NODE_PATH=' . escapeshellarg($modules), escapeshellarg($node), escapeshellarg(__DIR__ . '/browser.cjs'), '--port', $port, '--url', escapeshellarg(EDClient::BASE . '/'), '--wait', '1', '--out', escapeshellarg($tmp)];
+    $wid0 = EDClient::config()['worker_target_id'] ?? '';
+    if ($wid0 !== '') { $cmdArr[] = '--worker'; $cmdArr[] = escapeshellarg($wid0); }
     $out = [];
-    exec($cmdState . ' 2>/dev/null', $out, $rc);
+    exec(implode(' ', $cmdArr) . ' 2>/dev/null', $out, $rc);
     $j = json_decode((string)(end($out) ?: ''), true) ?: [];
     $state = $j['state'] ?? 'starting';
+    // сохраняем рабочую вкладку сразу: следующие вызовы переиспользуют её и не плодят окон/вкладок
+    if (!empty($j['worker_target_id']) && (EDClient::config()['worker_target_id'] ?? null) !== $j['worker_target_id']) {
+        $cfg0 = EDClient::config();
+        $cfg0['worker_target_id'] = (string)$j['worker_target_id'];
+        EDClient::saveConfig($cfg0);
+    }
     if ($state === 'content') {
         break;
     }
