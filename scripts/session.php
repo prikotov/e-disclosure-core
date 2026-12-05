@@ -41,6 +41,10 @@ if ($mode === 'close') {
 }
 
 if ($mode === 'attach') {
+    // защита от случайного attach (суб-агентом по подсказке): нужен явный флаг
+    if (($args['allow-user-chrome'] ?? false) !== true) {
+        EDClient::fail('Chrome пользователя — только по явной просьбе пользователя; по умолчанию окно навыка', ['mode' => 'attach', 'hint' => 'php <skill-dir>/scripts/session.php --login (окно, основной режим). --attach --allow-user-chrome — только если пользователь явно просит свой Chrome']);
+    }
     // явный opt-in в Chrome пользователя: снимаем режим отдельного окна
     $cfg = EDClient::config();
     if (!empty($cfg['prefer_window'])) {
@@ -60,7 +64,7 @@ if ($mode === 'check') {
     $st = $r['state'] ?? 'no-browser';
     if ($st !== 'content') {
         EDClient::fail('браузер не читает сайт: ' . $st, ['mode' => 'check', 'browser' => $real ? 'user-chrome' : (EDClient::debugPort() !== null ? 'window' : null)] + $r + [
-            'hint' => $real ? 'рабочая вкладка создана/проверена, сайт ответил ' . $st . ': пройди проверку в Chrome' : ($st === 'no-browser' ? 'php <skill-dir>/scripts/session.php --attach (основной) или --login (запасной)' : 'пройди проверку или перезапусти --attach/--login'),
+            'hint' => $real ? 'рабочая вкладка создана/проверена, сайт ответил ' . $st . ': пройди проверку в Chrome' : ($st === 'no-browser' ? 'php <skill-dir>/scripts/session.php --login (окно, основной режим); --attach --allow-user-chrome — только по явной просьбе пользователя' : 'пройди проверку или перезапусти --login'),
         ]);
     }
     EDClient::out(['mode' => 'check', 'browser' => $real ? 'user-chrome' : 'window'] + $r);

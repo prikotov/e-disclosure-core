@@ -48,7 +48,9 @@ check($rc === 1 && str_contains((string)($j['error'] ?? ''), 'no-browser'), 'eve
 [$rc, $j] = $run('session.php', '--close', $noNet);
 check($rc === 0 && ($j['mode'] ?? '') === 'close', 'session.php --close: код 0 и closed');
 [$rc, $j] = $run('session.php', '--attach', $noNet);
-check($rc === 1 && ($j['state'] ?? '') === 'no-browser' && str_contains((string)($j['hint'] ?? ''), 'chrome://inspect'), 'session.php --attach без отладки: no-browser с подсказкой chrome://inspect');
+check($rc === 1 && str_contains((string)($j['error'] ?? ''), 'явной просьбе') && str_contains((string)($j['hint'] ?? ''), '--login'), 'session.php --attach без флага: отказ (защита от случайного attach суб-агентом)');
+[$rc, $j] = $run('session.php', '--attach --allow-user-chrome', $noNet);
+check($rc === 1 && ($j['state'] ?? '') === 'no-browser' && str_contains((string)($j['hint'] ?? ''), 'chrome://inspect'), 'session.php --attach --allow-user-chrome без отладки: no-browser с подсказкой chrome://inspect');
 [$rc, $j] = $run('session.php', '--detach', $noNet);
 check($rc === 0 && ($j['mode'] ?? '') === 'detach', 'session.php --detach: код 0');
 

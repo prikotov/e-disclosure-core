@@ -4,9 +4,9 @@ description: "e-disclosure.ru — Центр раскрытия корпорат
 package: https://github.com/prikotov/e-disclosure-core
 license: MIT
 depends_on: []
-version: 0.4.6
-updated: 2026-12-05 04:36 UTC
-hash: 044466ee48fdad30541c48842b4a5b06392316ce186f30af54710e45714fa2bf
+version: 0.4.7
+updated: 2026-12-05 08:27 UTC
+hash: df76887d78bf3cfa96edb9cdcbf010ff2e9015824f0bf296f504760e7affa500
 ---
 
 # E-Disclosure Core
@@ -32,7 +32,7 @@ php <skill-dir>/scripts/session.php --check
 
 По умолчанию — **окно навыка**: отдельный лёгкий Chrome со своим профилем, браузер пользователя не трогает. Запуск — `php <skill-dir>/scripts/session.php --login`; `no-browser` → `--login`, закрыть окно — `--close`. Капчу, если появится, человек проходит один раз в этом окне (cookie профиля живы между запусками, часто проверка не нужна). Окно не сворачивать (можно убрать за другие окна): в скрытой вкладке challenge зависает.
 
-**Chrome пользователя** — только с явного разрешения: `php <skill-dir>/scripts/session.php --attach`, нужна отладка `chrome://inspect/#remote-debugging`. Фоновая вкладка, фокус не забирается; подтверждение доступа — один раз на сессию демона.
+**Chrome пользователя** — только по явной просьбе пользователя: `php <skill-dir>/scripts/session.php --attach --allow-user-chrome` (без флага `--allow-user-chrome` attach откажет — защита от случайного вызова суб-агентом), нужна отладка `chrome://inspect/#remote-debugging`. Фоновая вкладка, фокус не забирается; подтверждение доступа — один раз на сессию демона. **Суб-агентам и автономным прогонам attach запрещён — только окно навыка.**
 
 Устройство антибота, режимов и демона — в `references/site.md`.
 
